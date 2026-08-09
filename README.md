@@ -33,4 +33,4 @@ This toolkit sits alongside a ten-project Azure cloud engineering portfolio cove
 ## Connect
 
 Jane Ologhadien - Cloud & Infrastructure Engineer
-LinkedIn: https://www.linkedin.com/in/jane-ologhadien-5b03ba12b
+
