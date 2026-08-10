@@ -13,7 +13,7 @@ Two professional tools in a single HTML file. Open it in any browser and start w
 
 ---
 
-## Toolkit — 27 Tools
+## Toolkit - 27 Tools
 
 The toolkit covers the full breadth of day-to-day cloud engineering work across Azure, AWS, and GCP. Every tool runs entirely in the browser with no external calls.
 
@@ -67,7 +67,7 @@ Working with AKS and Kubernetes manifests requires getting the structure right b
 
 ### Scripting (4 tools)
 
-Reusable cloud scripting patterns for Bash, PowerShell, and Python — covering the operations that come up repeatedly in cloud engineering work.
+Reusable cloud scripting patterns for Bash, PowerShell, and Python - covering the operations that come up repeatedly in cloud engineering work.
 
 | Tool | What it does |
 |---|---|
@@ -88,7 +88,7 @@ Cost awareness is part of responsible cloud engineering. These tools help you mo
 
 ---
 
-## Compliance Checker — 38 Rules
+## Compliance Checker - 38 Rules
 
 Switch to Compliance Checker mode using the toggle at the top of the page.
 
@@ -133,8 +133,8 @@ Use the **Toolkit / Compliance Checker** toggle at the top to switch between mod
 
 ## Related
 
-- [CloudCheck VS Code Extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) — inline compliance linting in VS Code
-- [CloudCheck GitHub](https://github.com/headspace222/cloudcheck) — extension source and rule documentation
+- [CloudCheck VS Code Extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) - inline compliance linting in VS Code
+- [CloudCheck GitHub](https://github.com/headspace222/cloudcheck) - extension source and rule documentation
 
 ---
 
