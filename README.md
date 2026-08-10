@@ -9,25 +9,11 @@ A free, browser-based multi-cloud reference and compliance tool built for cloud 
 
 ## What is it?
 
-<<<<<<< HEAD
-- **Multi-Cloud (8 tools)** - side-by-side reference and conversion tools spanning all three major providers.
-- **Networking (5 tools)** - CIDR and subnet calculations, security/firewall rule generation.
-- **Infrastructure as Code (6 tools)** - Terraform backend generators for Azure Blob Storage, AWS S3+DynamoDB, and GCP Cloud Storage; resource naming convention generators following Azure CAF, AWS, and GCP standards.
-- **Kubernetes (4 tools)** - Deployment manifest generator with resource requests/limits, readiness/liveness probes, and security context baked in by default.
-- **Scripting (4 tools)** - a Bash snippet library indexed by cloud provider and task.
-- **Cost (3 tools)** - cost-related reference and estimation tools.
-- **Reference** - a searchable cross-cloud CLI command table, mapping the same operation across Azure CLI, AWS CLI, and gcloud side by side.
-=======
 Two professional tools in a single HTML file. Open it in any browser and start working immediately.
->>>>>>> 5c0eb12 (update: dark toolkit with compliance checker + new README)
 
 ---
 
-<<<<<<< HEAD
-Working across multiple clouds means constantly switching mental models and remembering three different CLI syntaxes, three different. .naming conventions, and three different ways to write the same firewall rule. This toolkit exists to collapse that friction into one page: pick a task, get the output in the format and cloud you actually need, copy it, move on.
-=======
 ## Toolkit — 27 Tools
->>>>>>> 5c0eb12 (update: dark toolkit with compliance checker + new README)
 
 The toolkit covers the full breadth of day-to-day cloud engineering work across Azure, AWS, and GCP. Every tool runs entirely in the browser with no external calls.
 
@@ -43,18 +29,10 @@ Engineers switching between clouds or working in multi-cloud environments spend 
 | Cloud Resource Naming | Generates compliant resource names following Microsoft CAF conventions for Azure, AWS tagging standards, and GCP resource naming rules. Covers 30+ resource types. |
 | VM / Instance Type Advisor | Filters and compares VM sizes and instance types across Azure, AWS, and GCP by vCPU, RAM, and workload type. Helps you find the right size without hunting through provider documentation. |
 
-<<<<<<< HEAD
-This toolkit sits alongside a ten-project Azure cloud engineering portfolio covering identity governance, security, networking, observability, and CI/CD - see the full list on my GitHub profile: https://github.com/headspace222.
-=======
 ### Networking (6 tools)
->>>>>>> 5c0eb12 (update: dark toolkit with compliance checker + new README)
 
 Subnet planning, CIDR arithmetic, and firewall rules are a daily part of cloud infrastructure work. These tools handle the calculations so you can focus on the design.
 
-<<<<<<< HEAD
-Jane Ologhadien - Cloud & Infrastructure Engineer
-
-=======
 | Tool | What it does |
 |---|---|
 | CIDR Calculator | Enter any CIDR block and get the network address, broadcast address, usable IP range, subnet mask, wildcard mask, and total host count. |
@@ -167,4 +145,3 @@ Built by [Jane Ologhadien](https://github.com/headspace222), cloud and infrastru
 ---
 
 *Found this useful? A [star on the repo](https://github.com/headspace222/cloud-engineering-toolkit) helps other engineers find it.*
->>>>>>> 5c0eb12 (update: dark toolkit with compliance checker + new README)
