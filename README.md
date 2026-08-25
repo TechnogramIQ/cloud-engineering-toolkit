@@ -140,8 +140,7 @@ Use the **Toolkit / Compliance Checker** toggle at the top to switch between mod
 
 ## About
 
-Built by [Jane Ologhadien](https://github.com/headspace222), cloud and infrastructure engineer based in Bradford, UK.
-
+Built by (https://github.com/headspace222)
 ---
 
 *Found this useful? A [star on the repo](https://github.com/headspace222/cloud-engineering-toolkit) helps other engineers find it.*
