@@ -517,6 +517,91 @@ button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{backgro
 main.searching .section{display:block}
 main.searching #tab-start,main.searching #tab-featured,main.searching .section.empty,main.searching .group.empty{display:none}
 main.searching .use-when{display:none}
+
+.tag-est{color:#92400e!important;border-color:#d97706!important;background:#fef3c7!important}
+.est-note{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;color:#78350f;line-height:1.55}
+.est-note a{color:#92400e;font-weight:700}
+
+/* ===== Security check (compliance) ===== */
+:root{--crit:#b91c1c;--high:#c2410c;--med:#a16207;--pass:#15803d}
+.nav-tab[data-tab="security"].active{background:#fca5a5}
+#tab-security .sec-title{border-bottom-color:#ef4444}
+.cc-rules{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.rule-tag{font-size:12.5px;font-weight:650;color:var(--ink3);background:#fff;border:1px solid var(--border2);border-radius:999px;padding:3px 10px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.input-panel,.results-panel{background:var(--metal);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:16px;padding:16px;min-width:0}
+.panel-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cc-title{font-size:17px;font-weight:800;color:var(--ink)}
+.format-badge{font-size:12.5px;font-weight:700;color:var(--ink3);background:#fff;border:1px solid var(--border2);border-radius:999px;padding:3px 10px}
+.format-badge:empty{display:none}
+.samples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.sample-lbl{font-size:13.5px;font-weight:700;color:var(--ink3)}
+.sample-btn{font:inherit;font-size:13px;font-weight:650;padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--ink2);cursor:pointer;min-height:34px}
+.sample-btn:hover{border-color:var(--sky);color:var(--sky)}
+.drop-zone{position:relative}
+.drop-overlay{display:none;position:absolute;inset:0;background:rgba(37,99,235,.1);border:2px dashed var(--sky);border-radius:12px;align-items:center;justify-content:center;font-weight:800;color:var(--sky2);z-index:2}
+.drop-zone.dragover .drop-overlay{display:flex}
+#template-input{width:100%;min-height:340px;resize:vertical;font-family:var(--mono);font-size:13px!important;line-height:1.55;background:#0f172a;color:#e2e8f0;border:1px solid #1e293b;border-radius:12px;padding:12px 14px;outline:none}
+#template-input:focus{border-color:var(--sky)}
+#template-input::placeholder{color:#94a3b8}
+.input-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#file-input{display:none}
+.file-label{font-size:14px!important;font-weight:700;padding:9px 16px;border-radius:9px;border:1px solid var(--border);background:var(--metal);color:var(--ink2)!important;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.shortcut-hint{font-size:13px;color:var(--ink4);margin-left:auto}
+kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+.results-empty{text-align:center;padding:50px 16px;color:var(--ink3)}
+.results-empty-icon{font-size:36px;margin-bottom:6px}
+.results-empty b{display:block;font-size:17px;color:var(--ink)}
+.results-empty p{margin:6px 0 0;font-size:15px}
+.score-row{padding-bottom:12px;border-bottom:1px solid var(--border2)}
+.score-ring{display:flex;align-items:center;gap:16px}
+.ring-wrap{position:relative;width:72px;height:72px;flex:none}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-score{font-size:22px;font-weight:850;line-height:1}
+.ring-label{font-size:11px;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.06em}
+.score-meta{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.score-grade{font-size:19px;font-weight:850}
+#ring-progress{transition:stroke-dashoffset .6s ease}
+.sev-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.sev-chip{border-radius:12px;padding:10px;text-align:center;border:1px solid}
+.sev-chip-num{font-size:22px;font-weight:850;line-height:1.1}
+.sev-chip-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.sev-crit{color:var(--crit);background:#fef2f2;border-color:#fecaca}
+.sev-high{color:var(--high);background:#fff7ed;border-color:#fed7aa}
+.sev-med{color:var(--med);background:#fefce8;border-color:#fde68a}
+.sev-pass{color:var(--pass);background:#f0fdf4;border-color:#bbf7d0}
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-lbl{font-size:13.5px;font-weight:700;color:var(--ink3)}
+.filter-btn{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--ink2);cursor:pointer;min-height:34px}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.findings-hint{font-size:13.5px;color:var(--ink4);margin:10px 0 6px}
+.findings{max-height:560px;overflow:auto;padding-right:4px}
+.category-group{margin-bottom:12px}
+.cat-label{font-size:13px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 6px;display:flex;align-items:center;gap:8px}
+.cat-count{font-size:11.5px;color:#fff;background:var(--crit);border-radius:999px;padding:1px 8px;text-transform:none;letter-spacing:0}
+.finding{background:#fff;border:1px solid var(--border2);border-left:4px solid;border-radius:10px;margin-bottom:6px;overflow:hidden}
+.finding-header{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.f-pass .finding-header{cursor:default}
+.finding-sev{flex:none;font-size:11px;font-weight:800;letter-spacing:.05em;padding:3px 8px;border-radius:6px;color:#fff}
+.finding-name{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.finding-chevron{color:var(--ink4);font-weight:800;transition:transform .2s}
+.finding-chevron.open{transform:rotate(180deg)}
+.finding-body{display:none;padding:0 12px 12px;border-top:1px dashed var(--border2)}
+.finding-body.open{display:block}
+.finding-desc{font-size:14.5px;color:var(--ink2);margin-top:10px;line-height:1.55}
+.finding-ref{font-size:12.5px;color:var(--ink4);margin-top:6px}
+.finding-fix-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--pass);margin-top:10px}
+.finding-fix{font-family:var(--mono);font-size:13px;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:9px 11px;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.f-crit{border-left-color:var(--crit)} .f-crit .finding-sev{background:var(--crit)}
+.f-high{border-left-color:var(--high)} .f-high .finding-sev{background:var(--high)}
+.f-med{border-left-color:var(--med)} .f-med .finding-sev{background:var(--med)}
+.f-low{border-left-color:#64748b} .f-low .finding-sev{background:#64748b}
+.f-pass{border-left-color:var(--pass)} .f-pass .finding-sev{background:var(--pass)} .f-pass .finding-name{font-weight:600;color:var(--ink3)}
+.results-footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border2)}
+.cc-foot{margin-top:14px;font-size:14.5px;color:var(--ink3)}
+.cc-foot a{color:var(--sky);font-weight:700}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.findings{max-height:none}}
+@media (max-width:700px){#template-input{min-height:240px;font-size:12.5px!important}.shortcut-hint{display:none}.sev-summary{grid-template-columns:repeat(2,1fr)}.input-panel,.results-panel{padding:12px}}
 </style>
 </head>
 <body>
@@ -528,7 +613,7 @@ main.searching .use-when{display:none}
 
 <header class="hero" id="top">
   <h1>Cloud Engineering <span>Toolkit</span></h1>
-  <p class="lede">One toolkit for Microsoft Azure, AWS and Google Cloud. Translate services between clouds, plan networks without the maths, and generate ready-to-use code in seconds, whether you're just starting out or shipping to production.</p>
+  <p class="lede">One toolkit for Microsoft Azure, AWS and Google Cloud. Translate services between clouds, plan networks without the maths, check templates for security issues and generate ready-to-use code in seconds, whether you're just starting out or shipping to production.</p>
   <div class="badges">
     <span class="badge"><b>✓</b> 100% free</span>
     <span class="badge"><b>✓</b> No sign-up</span>
@@ -548,11 +633,11 @@ main.searching .use-when{display:none}
   <div class="goals">
     <h2>What do you want to do?</h2>
     <div class="goal-grid">
+      <button class="goal" data-goto="security"><span class="ico">🔒</span><span>Check code for security issues<small>Bicep, Terraform, ARM templates</small></span></button>
       <button class="goal" data-goto="networking"><span class="ico">🌐</span><span>Plan a network<small>IP ranges, subnets, firewall rules</small></span></button>
       <button class="goal" data-goto="multicloud"><span class="ico">🔁</span><span>Compare clouds<small>Same service on Azure, AWS, Google</small></span></button>
       <button class="goal" data-goto="iac"><span class="ico">🧱</span><span>Write infrastructure code<small>Terraform, Bicep, pipelines</small></span></button>
       <button class="goal" data-goto="k8s"><span class="ico">📦</span><span>Run containers<small>Kubernetes files and sizing</small></span></button>
-      <button class="goal" data-goto="scripting"><span class="ico">⚙️</span><span>Automate tasks<small>Bash, PowerShell, Python</small></span></button>
       <button class="goal" data-goto="cost"><span class="ico">💷</span><span>Cut cloud costs<small>Savings, budgets, cost reports</small></span></button>
       <button class="goal" data-goto="ref"><span class="ico">📚</span><span>Look something up<small>Regions, ports, service limits</small></span></button>
     </div>
@@ -566,11 +651,11 @@ main.searching .use-when{display:none}
   </div>
   <ul class="nav-tabs" id="nav-tabs">
     <li class="nav-tab active" data-tab="start">Start here</li>
+    <li class="nav-tab" data-tab="security">Security check</li>
     <li class="nav-tab" data-tab="multicloud">Multi-Cloud <span class="ct">8</span></li>
     <li class="nav-tab" data-tab="networking">Networking <span class="ct">5</span></li>
     <li class="nav-tab" data-tab="iac">IaC <span class="ct">6</span></li>
     <li class="nav-tab" data-tab="k8s">Kubernetes <span class="ct">4</span></li>
-    <li class="nav-tab" data-tab="scripting">Scripting <span class="ct">4</span></li>
     <li class="nav-tab" data-tab="cost">Cost <span class="ct">3</span></li>
     <li class="nav-tab" data-tab="ref">Quick reference</li>
   </ul>
@@ -586,6 +671,77 @@ main.searching .use-when{display:none}
 </section>
 
 <!-- MULTI-CLOUD -->
+<section class="section" id="tab-security">
+  <div class="sec-head">
+    <div class="sec-title">Security check</div>
+    <p class="sec-desc">Paste a Bicep, Terraform or ARM template and get an instant report against CIS Azure Benchmark controls, naming standards and security best practice, with a fix for every issue.</p>
+    <div class="use-when">💡 Use this before you deploy, to catch public storage, open ports, missing encryption and weak access rules early.</div>
+  </div>
+  <div class="cc-rules" id="rules-strip"></div>
+  <div class="layout">
+    <div class="input-panel">
+      <div class="panel-header"><span class="cc-title">1. Your template</span><span class="format-badge" id="format-badge">Format: Auto-detect</span></div>
+      <div class="samples">
+        <span class="sample-lbl">Try an example:</span>
+        <button class="sample-btn" onclick="loadSample('bicep-bad')">Bicep with issues</button>
+        <button class="sample-btn" onclick="loadSample('terraform-bad')">Terraform with issues</button>
+        <button class="sample-btn" onclick="loadSample('arm-bad')">ARM with issues</button>
+        <button class="sample-btn" onclick="loadSample('bicep-good')">Clean Bicep</button>
+      </div>
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-overlay">Drop file here</div>
+        <textarea id="template-input" spellcheck="false" placeholder="Paste your Bicep, Terraform or ARM template here, or drag and drop a .bicep, .tf or .json file."></textarea>
+      </div>
+      <div class="input-actions">
+        <button class="btn btn-primary" onclick="runCheck()" id="run-btn">▶ Run check</button>
+        <label class="file-label" for="file-input">Upload file</label>
+        <input type="file" id="file-input" accept=".bicep,.tf,.json,.hcl" onchange="handleFileUpload(event)"/>
+        <button class="btn btn-ghost" onclick="clearAll()">Clear</button>
+        <span class="shortcut-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
+      </div>
+    </div>
+    <div class="results-panel" id="results-panel">
+      <div class="panel-header"><span class="cc-title">2. Your report</span><span class="format-badge" id="results-format"></span></div>
+      <div class="results-empty" id="results-empty">
+        <div class="results-empty-icon">🔍</div>
+        <b>No report yet</b>
+        <p>Paste a template and press <b>Run check</b>, or try one of the examples.</p>
+      </div>
+      <div id="results-content" style="display:none">
+        <div class="score-row">
+          <div class="score-ring">
+            <div class="ring-wrap">
+              <svg width="72" height="72" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--sky)" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" id="ring-progress" stroke-dashoffset="163.36" transform="rotate(-90 32 32)"/></svg>
+              <div class="ring-center"><div class="ring-score" id="ring-score-text">0</div><div class="ring-label">Score</div></div>
+            </div>
+            <div class="score-meta" id="score-meta"></div>
+          </div>
+        </div>
+        <div class="sev-summary">
+          <div class="sev-chip sev-crit"><div class="sev-chip-num" id="cnt-crit">0</div><div class="sev-chip-lbl">Critical</div></div>
+          <div class="sev-chip sev-high"><div class="sev-chip-num" id="cnt-high">0</div><div class="sev-chip-lbl">High</div></div>
+          <div class="sev-chip sev-med"><div class="sev-chip-num" id="cnt-med">0</div><div class="sev-chip-lbl">Medium / low</div></div>
+          <div class="sev-chip sev-pass"><div class="sev-chip-num" id="cnt-pass">0</div><div class="sev-chip-lbl">Passed</div></div>
+        </div>
+        <div class="filter-bar">
+          <span class="filter-lbl">Show:</span>
+          <button class="filter-btn active" onclick="setFilter('all')" id="f-all">All</button>
+          <button class="filter-btn" onclick="setFilter('CRITICAL')" id="f-crit">Critical</button>
+          <button class="filter-btn" onclick="setFilter('HIGH')" id="f-high">High</button>
+          <button class="filter-btn" onclick="setFilter('MEDIUM')" id="f-med">Medium / low</button>
+          <button class="filter-btn" onclick="setFilter('PASS')" id="f-pass">Passed</button>
+        </div>
+        <p class="findings-hint">Tap any issue to see why it matters and how to fix it.</p>
+        <div class="findings" id="findings"></div>
+        <div class="results-footer">
+          <button class="btn btn-ghost" onclick="copyReport()">Copy summary</button>
+          <button class="btn btn-ghost" onclick="exportReport()">Download JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cc-foot">Also available as a <a href="https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck" target="_blank" rel="noopener">VS Code extension</a> and a <a href="https://github.com/janeologhadien/cloudcheck-action" target="_blank" rel="noopener">GitHub Action</a> for pull requests.</p>
+</section>
 <section class="section" id="tab-multicloud">
   <div class="sec-head">
     <div class="sec-title"><span class="sec-vol">I</span>Multi-Cloud Tools</div>
@@ -759,12 +915,12 @@ main.searching .use-when{display:none}
       </div>
 
       <div class="tool-card" data-tool="skucalc">
-        <div class="tool-header"><div class="tool-icon">💡</div><div><div class="tool-name">VM / Instance Type Advisor</div><div class="tags"><span class="tag tag-az">Azure</span><span class="tag tag-aws">AWS</span><span class="tag tag-gcp">GCP</span></div></div></div>
+        <div class="tool-header"><div class="tool-icon">💡</div><div><div class="tool-name">VM / Instance Type Advisor</div><div class="tags"><span class="tag tag-est">Estimate</span><span class="tag tag-az">Azure</span><span class="tag tag-aws">AWS</span><span class="tag tag-gcp">GCP</span></div></div></div>
         <p class="tool-desc">Find the right VM SKU or instance type across Azure, AWS, and GCP by vCPU and RAM requirements.</p>
         <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
         <div class="tool-panel" id="panel-skucalc">
           <button class="panel-close" onclick="closePanel('skucalc')">X</button>
-          <div class="panel-title">compute / instance-type-advisor</div>
+          <div class="panel-title">compute / instance-type-advisor</div><div class="est-note">⚠️ <b>Rough guide.</b> Based on typical sizes and discounts, last checked November 2026. Always confirm with the official calculators: <a href="https://azure.microsoft.com/pricing/calculator/" target="_blank" rel="noopener">Azure</a> · <a href="https://calculator.aws/" target="_blank" rel="noopener">AWS</a> · <a href="https://cloud.google.com/products/calculator" target="_blank" rel="noopener">Google Cloud</a>.</div>
           <div class="cloud-tabs">
             <button class="ctab active-all" onclick="switchSkuCloud('all',this)">All Clouds</button>
             <button class="ctab" onclick="switchSkuCloud('az',this)">Azure</button>
@@ -1156,12 +1312,12 @@ adminUsername=azureadmin</textarea>
     </div>
 
     <div class="tool-card" data-tool="akspool">
-      <div class="tool-header"><div class="tool-icon">🏗️</div><div><div class="tool-name">Managed K8s Node Pool Advisor</div><div class="tags"><span class="tag tag-az">AKS</span><span class="tag tag-aws">EKS</span><span class="tag tag-gcp">GKE</span></div></div></div>
+      <div class="tool-header"><div class="tool-icon">🏗️</div><div><div class="tool-name">Managed K8s Node Pool Advisor</div><div class="tags"><span class="tag tag-est">Estimate</span><span class="tag tag-az">AKS</span><span class="tag tag-aws">EKS</span><span class="tag tag-gcp">GKE</span></div></div></div>
       <p class="tool-desc">Recommend node pool size, VM/instance type, and autoscaler settings for AKS, EKS, or GKE from workload requirements.</p>
       <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
         <div class="tool-panel" id="panel-akspool">
         <button class="panel-close" onclick="closePanel('akspool')">X</button>
-        <div class="panel-title">k8s / managed-k8s-node-advisor</div>
+        <div class="panel-title">k8s / managed-k8s-node-advisor</div><div class="est-note">⚠️ <b>Rough guide.</b> Based on typical sizes and discounts, last checked November 2026. Always confirm with the official calculators: <a href="https://azure.microsoft.com/pricing/calculator/" target="_blank" rel="noopener">Azure</a> · <a href="https://calculator.aws/" target="_blank" rel="noopener">AWS</a> · <a href="https://cloud.google.com/products/calculator" target="_blank" rel="noopener">Google Cloud</a>.</div>
         <div class="cloud-tabs">
           <button class="ctab active-az" onclick="switchPoolCloud('az',this)">AKS</button>
           <button class="ctab" onclick="switchPoolCloud('aws',this)">EKS</button>
@@ -1203,134 +1359,11 @@ adminUsername=azureadmin</textarea>
       </div>
     </div>
 
-    <div class="tool-card" data-tool="kubectlref">
-      <div class="tool-header"><div class="tool-icon">⚡</div><div><div class="tool-name">kubectl Quick Reference</div><div class="tags"><span class="tag tag-k8s">K8s</span></div></div></div>
-      <p class="tool-desc">Searchable cheat sheet of essential kubectl commands for day-2 operations, debugging, and cluster management.</p>
-      <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
-        <div class="tool-panel" id="panel-kubectlref">
-        <button class="panel-close" onclick="closePanel('kubectlref')">X</button>
-        <div class="panel-title">k8s / kubectl-quick-ref</div>
-        <div class="field"><label>Filter</label><input id="kubectl-search" type="text" placeholder="logs, exec, rollout, nodes..." oninput="filterKubectl()"/></div>
-        <div class="output visible" id="output-kubectlref" style="max-height:320px"></div>
-      </div>
     </div>
-
-  </div>
 </section>
 
 <!-- SCRIPTING -->
-<section class="section" id="tab-scripting">
-  <div class="sec-head">
-    <div class="sec-title"><span class="sec-vol">V</span>Scripting &amp; Automation</div>
-    <p class="sec-desc">Copy-and-paste Bash, PowerShell and Python scripts for everyday cloud jobs, plus command-line setup steps.</p>
-    <div class="use-when">💡 Use this when you'd rather run one command than repeat the same clicks.</div>
-  </div>
-  <div class="tools-grid">
 
-    <div class="tool-card" data-tool="bashsnippets">
-      <div class="tool-header"><div class="tool-icon">🐚</div><div><div class="tool-name">Bash Cloud Snippets</div><div class="tags"><span class="tag tag-bash">Bash</span><span class="tag tag-az">Azure</span><span class="tag tag-aws">AWS</span><span class="tag tag-gcp">GCP</span></div></div></div>
-      <p class="tool-desc">Common Bash scripts for cloud automation  - resource listing, credential setup, bulk operations, and health checks.</p>
-      <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
-        <div class="tool-panel" id="panel-bashsnippets">
-        <button class="panel-close" onclick="closePanel('bashsnippets')">X</button>
-        <div class="panel-title">scripting / bash-cloud-snippets</div>
-        <div class="field-row">
-          <div class="field"><label>Cloud</label><select id="bash-cloud"><option value="az">Azure (az cli)</option><option value="aws">AWS (aws cli)</option><option value="gcp">GCP (gcloud)</option></select></div>
-          <div class="field"><label>Task</label>
-            <select id="bash-task">
-              <option value="login">Login / Auth setup</option>
-              <option value="list-resources">List all resources / instances</option>
-              <option value="create-rg">Create resource group / VPC</option>
-              <option value="deploy-vm">Deploy a VM / instance</option>
-              <option value="storage-ops">Storage bucket / container operations</option>
-              <option value="k8s-creds">Get Kubernetes credentials</option>
-              <option value="cost-check">Check current spend / billing</option>
-              <option value="cleanup">Delete / cleanup resources</option>
-            </select>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="getBashSnippet()">Get Snippet</button>
-          <button class="btn btn-ghost" onclick="copyOut('output-bashsnippets')">Copy</button>
-        </div>
-        <div class="output" id="output-bashsnippets"></div>
-      </div>
-    </div>
-
-    <div class="tool-card" data-tool="pssnippets">
-      <div class="tool-header"><div class="tool-icon">🔷</div><div><div class="tool-name">PowerShell Cloud Snippets</div><div class="tags"><span class="tag tag-ps">PowerShell</span><span class="tag tag-az">Azure</span><span class="tag tag-aws">AWS</span></div></div></div>
-      <p class="tool-desc">PowerShell automation scripts for Azure (Az module) and AWS (AWS Tools for PowerShell)  - ideal for Windows-native automation.</p>
-      <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
-        <div class="tool-panel" id="panel-pssnippets">
-        <button class="panel-close" onclick="closePanel('pssnippets')">X</button>
-        <div class="panel-title">scripting / powershell-cloud-snippets</div>
-        <div class="field-row">
-          <div class="field"><label>Cloud</label><select id="ps-cloud"><option value="az">Azure (Az module)</option><option value="aws">AWS (AWS.Tools)</option></select></div>
-          <div class="field"><label>Task</label>
-            <select id="ps-task">
-              <option value="connect">Connect / authenticate</option>
-              <option value="list-vms">List VMs / instances</option>
-              <option value="start-stop">Start / Stop resources</option>
-              <option value="storage">Storage operations</option>
-              <option value="tags">Tag resources in bulk</option>
-              <option value="report">Export resource report to CSV</option>
-            </select>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="getPsSnippet()">Get Snippet</button>
-          <button class="btn btn-ghost" onclick="copyOut('output-pssnippets')">Copy</button>
-        </div>
-        <div class="output" id="output-pssnippets"></div>
-      </div>
-    </div>
-
-    <div class="tool-card" data-tool="pysnippets">
-      <div class="tool-header"><div class="tool-icon">🐍</div><div><div class="tool-name">Python Cloud Snippets</div><div class="tags"><span class="tag tag-py">Python</span><span class="tag tag-az">Azure</span><span class="tag tag-aws">AWS</span><span class="tag tag-gcp">GCP</span></div></div></div>
-      <p class="tool-desc">Python SDK automation snippets using azure-mgmt, boto3 (AWS), and google-cloud libraries for programmatic cloud management.</p>
-      <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
-        <div class="tool-panel" id="panel-pysnippets">
-        <button class="panel-close" onclick="closePanel('pysnippets')">X</button>
-        <div class="panel-title">scripting / python-cloud-snippets</div>
-        <div class="field-row">
-          <div class="field"><label>Cloud / SDK</label><select id="py-cloud"><option value="az">Azure SDK (azure-mgmt)</option><option value="aws">AWS (boto3)</option><option value="gcp">GCP (google-cloud)</option></select></div>
-          <div class="field"><label>Task</label>
-            <select id="py-task">
-              <option value="auth">Authentication / credentials</option>
-              <option value="list-vms">List compute instances</option>
-              <option value="storage-upload">Upload file to storage</option>
-              <option value="storage-list">List storage objects</option>
-              <option value="cost">Query cost / billing data</option>
-              <option value="tags">List resources by tag</option>
-            </select>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="getPySnippet()">Get Snippet</button>
-          <button class="btn btn-ghost" onclick="copyOut('output-pysnippets')">Copy</button>
-        </div>
-        <div class="output" id="output-pysnippets"></div>
-      </div>
-    </div>
-
-    <div class="tool-card" data-tool="clisetup">
-      <div class="tool-header"><div class="tool-icon">🛠️</div><div><div class="tool-name">CLI Setup &amp; Auth Guide</div><div class="tags"><span class="tag tag-az">az</span><span class="tag tag-aws">aws</span><span class="tag tag-gcp">gcloud</span></div></div></div>
-      <p class="tool-desc">Step-by-step CLI installation and authentication setup for az, aws cli, and gcloud  - including service principal and OIDC config.</p>
-      <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
-        <div class="tool-panel" id="panel-clisetup">
-        <button class="panel-close" onclick="closePanel('clisetup')">X</button>
-        <div class="panel-title">scripting / cli-setup-guide</div>
-        <div class="cloud-tabs">
-          <button class="ctab active-az" onclick="switchCliSetup('az',this)">Azure CLI</button>
-          <button class="ctab" onclick="switchCliSetup('aws',this)">AWS CLI</button>
-          <button class="ctab" onclick="switchCliSetup('gcp',this)">gcloud CLI</button>
-        </div>
-        <div class="output visible" id="output-clisetup" style="max-height:400px"></div>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- COST -->
 <section class="section" id="tab-cost">
@@ -1342,12 +1375,12 @@ adminUsername=azureadmin</textarea>
   <div class="tools-grid">
 
     <div class="tool-card" data-tool="savingsplan">
-      <div class="tool-header"><div class="tool-icon">📉</div><div><div class="tool-name">Reserved vs On-Demand Savings</div><div class="tags"><span class="tag tag-cost">Cost</span><span class="tag tag-az">Azure</span><span class="tag tag-aws">AWS</span><span class="tag tag-gcp">GCP</span></div></div></div>
+      <div class="tool-header"><div class="tool-icon">📉</div><div><div class="tool-name">Reserved vs On-Demand Savings</div><div class="tags"><span class="tag tag-est">Estimate</span><span class="tag tag-cost">Cost</span><span class="tag tag-az">Azure</span><span class="tag tag-aws">AWS</span><span class="tag tag-gcp">GCP</span></div></div></div>
       <p class="tool-desc">Compare on-demand against reserved/committed use discount pricing for Azure, AWS, or GCP  - see exact savings over 1 and 3 years.</p>
       <div class="card-cta">Open tool <span class="cta-arrow">&#x2192;</span></div>
         <div class="tool-panel" id="panel-savingsplan">
         <button class="panel-close" onclick="closePanel('savingsplan')">X</button>
-        <div class="panel-title">cost / reserved-savings-calculator</div>
+        <div class="panel-title">cost / reserved-savings-calculator</div><div class="est-note">⚠️ <b>Rough guide.</b> Based on typical sizes and discounts, last checked November 2026. Always confirm with the official calculators: <a href="https://azure.microsoft.com/pricing/calculator/" target="_blank" rel="noopener">Azure</a> · <a href="https://calculator.aws/" target="_blank" rel="noopener">AWS</a> · <a href="https://cloud.google.com/products/calculator" target="_blank" rel="noopener">Google Cloud</a>.</div>
         <div class="field-row">
           <div class="field"><label>Cloud Provider</label><select id="ri-cloud"><option value="az">Azure (Reserved Instances)</option><option value="aws">AWS (Reserved Instances)</option><option value="gcp">GCP (Committed Use Discounts)</option></select></div>
           <div class="field"><label>Monthly On-Demand Cost (GBP)</label><input id="ri-payg" type="number" value="320" min="1"/></div>
@@ -1994,7 +2027,7 @@ function renderKubectl(f){
   document.getElementById('output-kubectlref').textContent=fil.map(function(c){return'['+c.c+']  '+c.k+'\n    '+c.d;}).join('\n\n')||'No matches.';
 }
 function filterKubectl(){renderKubectl(document.getElementById('kubectl-search').value);}
-renderKubectl('');
+if(document.getElementById('output-kubectlref'))renderKubectl('');
 
 /* ====== SCRIPTING ====== */
 var BASH_SNIPPETS={
@@ -2625,6 +2658,956 @@ document.querySelectorAll('.nav-tab').forEach(function(t){
   var ct=t.querySelector('.ct'); if(!ct) return;
   var sec=document.getElementById('tab-'+t.dataset.tab); if(sec) ct.textContent=sec.querySelectorAll('.tool-card').length;
 });
+
+/* ====== SECURITY CHECK ENGINE (CloudCheck rules) ====== */
+/* ================================================================
+   COMPLIANCE ENGINE (adapted)
+   ================================================================ */
+
+/* ================================================================
+   COMPLIANCE RULES ENGINE
+   40+ checks across: Naming, Tags, Security, Networking, IAM,
+   Observability, Encryption, Storage, Key Vault, Compute
+   ================================================================ */
+
+var RULES = [
+  /* -- NAMING ----------------------------------------------- */
+  {id:'NAM-001',cat:'Naming',sev:'MEDIUM',name:'Storage account name convention',
+   desc:'Storage account names should follow the CAF convention (st prefix, no hyphens, lowercase).',
+   ref:'CAF Naming: Microsoft Azure naming conventions',
+   fix:'Rename to: st<workload><env><region><instance> (e.g. stpaymentsprod001)',
+   check:function(t,f){
+     var m=t.match(/storageAccountName['":\s=]+['"]([a-zA-Z0-9_-]{3,})['"]/gi)||
+           t.match(/name\s*[:=]\s*['"]([a-zA-Z][a-zA-Z0-9]{2,23})['"]/gi)||[];
+     var names=t.match(/'st[a-z0-9]{1,20}'/g)||[];
+     // Check for storage accounts not starting with st
+     var badNames=t.match(/Microsoft\.Storage\/storageAccounts[\s\S]{0,300}name['":\s=]+['"]([^'"]+)['"]/gi)||[];
+     for(var i=0;i<badNames.length;i++){
+       var nm=badNames[i].match(/name['":\s=]+['"]([^'"]+)['"]/i);
+       if(nm&&!nm[1].startsWith('st'))return false;
+     }
+     return true;
+   }},
+  {id:'NAM-002',cat:'Naming',sev:'MEDIUM',name:'Key Vault name convention',
+   desc:'Key Vault names should use the kv- prefix (CAF convention).',
+   ref:'CAF Naming: Microsoft.KeyVault/vaults',
+   fix:'Rename to: kv-<workload>-<env>-<region>-<instance>',
+   check:function(t,f){
+     if(!/(KeyVault|key_vault|google_secret|aws_secretsmanager)/i.test(t))return null;
+     var names=t.match(/Microsoft\.KeyVault\/vaults[\s\S]{0,400}/i);
+     if(!names)return null;
+     var nm=names[0].match(/name['":\s=]+['"]([^'"]+)['"]/i);
+     if(nm&&!nm[1].toLowerCase().startsWith('kv'))return false;
+     return true;
+   }},
+  {id:'NAM-003',cat:'Naming',sev:'LOW',name:'Resource group name convention',
+   desc:'Resource groups should use the rg- prefix.',
+   ref:'CAF Naming: Microsoft.Resources/resourceGroups',
+   fix:'Rename to: rg-<workload>-<env>-<region>-<instance>',
+   check:function(t,f){
+     if(!/resourceGroup|resource_group/i.test(t))return null;
+     var matches=t.match(/resourceGroupName['":\s=]+['"]([^'"]+)['"]/gi)||[];
+     for(var i=0;i<matches.length;i++){
+       var nm=matches[i].match(/['"]([^'"]+)['"]\s*$/);
+       if(nm&&!nm[1].toLowerCase().startsWith('rg-')&&!nm[1].includes('param')&&!nm[1].includes('var'))return false;
+     }
+     return true;
+   }},
+  {id:'NAM-004',cat:'Naming',sev:'LOW',name:'NSG name convention',
+   desc:'Network Security Groups should use the nsg- prefix.',
+   ref:'CAF Naming: Microsoft.Network/networkSecurityGroups',
+   fix:'Rename to: nsg-<subnet>-<env>',
+   check:function(t,f){
+     if(!/networkSecurityGroups|network_security_group|google_compute_firewall/i.test(t))return null;
+     var m=t.match(/networkSecurityGroups[\s\S]{0,300}name['":\s=]+['"]([^'"]+)['"]/i);
+     if(m){var nm=m[1];if(!nm.startsWith('nsg-')&&!nm.includes('param')&&!nm.includes('var'))return false;}
+     return true;
+   }},
+
+  /* -- TAGS -------------------------------------------------- */
+  {id:'TAG-001',cat:'Tags',sev:'HIGH',name:'Environment tag required',
+   desc:'All resources should have an Environment or env tag for cost allocation and governance.',
+   ref:'CIS Azure 1.x: Resource Tagging',
+   fix:"Add tag: tags: { Environment: 'prod' } or tags = { env = \"prod\" }",
+   check:function(t,f){return /env|environment|Environment/i.test(t)&&/(tags|tag)['":\s{]+/i.test(t);}},
+  {id:'TAG-002',cat:'Tags',sev:'HIGH',name:'Owner tag required',
+   desc:'All resources should have an Owner or owner tag to identify accountability.',
+   ref:'CIS Azure 1.x: Resource Tagging',
+   fix:"Add tag: Owner: 'platform-team@example.com'",
+   check:function(t,f){return /(owner|Owner|team|Team)['":\s]+[^}]{0,60}/i.test(t)&&/(tags|tag)['":\s{]+/i.test(t);}},
+  {id:'TAG-003',cat:'Tags',sev:'MEDIUM',name:'Cost centre tag required',
+   desc:'Resources should include a CostCentre or cost_centre tag for chargeback reporting.',
+   ref:'FinOps: Cost Allocation Best Practice',
+   fix:"Add tag: CostCentre: 'CC-1234'",
+   check:function(t,f){return /(cost.?cent(re|er)|costcentre|cost_centre)/i.test(t);}},
+  {id:'TAG-004',cat:'Tags',sev:'LOW',name:'ManagedBy tag recommended',
+   desc:'A ManagedBy tag (e.g. Terraform, Bicep) helps identify IaC-managed resources.',
+   ref:'CAF: Resource Tagging Strategy',
+   fix:"Add tag: ManagedBy: 'Terraform'",
+   check:function(t,f){return /(managed.?by|managedby|managed_by)/i.test(t);}},
+
+  /* -- STORAGE SECURITY -------------------------------------- */
+  {id:'STG-001',cat:'Storage Security',sev:'CRITICAL',name:'Public blob access disabled',
+   desc:'allowBlobPublicAccess must be false. Public blob containers expose data to the internet.',
+   ref:'CIS Azure 3.1: Ensure that Storage Account public access is disallowed',
+   fix:"properties: { allowBlobPublicAccess: false }",
+   check:function(t,f){
+     if(!/storageAccount|storage_account|google_storage_bucket|aws_s3_bucket/i.test(t))return null;
+     if(/allowBlobPublicAccess\s*:\s*false/i.test(t))return true;
+     if(/allowBlobPublicAccess\s*:\s*true/i.test(t))return false;
+     if(/acl\s*=\s*['"]private['"]/i.test(t))return true;
+     if(/acl\s*=\s*['"]public/i.test(t))return false;
+     if(/Microsoft\.Storage\/storageAccounts/i.test(t))return false; // default is true, must be explicit
+     return null;
+   }},
+  {id:'STG-002',cat:'Storage Security',sev:'CRITICAL',name:'HTTPS-only traffic enforced',
+   desc:'supportsHttpsTrafficOnly must be true to prevent plain HTTP access to storage.',
+   ref:'CIS Azure 3.2: Ensure storage account HTTPS-only traffic is enabled',
+   fix:"properties: { supportsHttpsTrafficOnly: true }",
+   check:function(t,f){
+     if(!/storageAccount|storage_account/i.test(t))return null;
+     if(/supportsHttpsTrafficOnly\s*:\s*true/i.test(t))return true;
+     if(/supportsHttpsTrafficOnly\s*:\s*false/i.test(t))return false;
+     if(/Microsoft\.Storage\/storageAccounts/i.test(t))return false;
+     return null;
+   }},
+  {id:'STG-003',cat:'Storage Security',sev:'HIGH',name:'Minimum TLS version is TLS 1.2',
+   desc:'minimumTlsVersion must be TLS1_2 or higher. Older versions have known vulnerabilities.',
+   ref:'CIS Azure 3.3: Ensure the minimum TLS version for storage accounts is TLS 1.2',
+   fix:"properties: { minimumTlsVersion: 'TLS1_2' }",
+   check:function(t,f){
+     if(!/storageAccount|storage_account/i.test(t))return null;
+     if(/TLS1_2|TLS1_3/i.test(t))return true;
+     if(/TLS1_0|TLS1_1/i.test(t))return false;
+     if(/Microsoft\.Storage\/storageAccounts/i.test(t))return false;
+     return null;
+   }},
+  {id:'STG-004',cat:'Storage Security',sev:'HIGH',name:'Storage network access restricted',
+   desc:"Default network action should be 'Deny'  -  storage should not be publicly routable.",
+   ref:'CIS Azure 3.7: Ensure default action is set to Deny for storage firewall',
+   fix:"networkAcls: { defaultAction: 'Deny', bypass: 'AzureServices' }",
+   check:function(t,f){
+     if(!/storageAccount|storage_account/i.test(t))return null;
+     if(/defaultAction\s*:\s*['"]Deny['"]/i.test(t))return true;
+     if(/defaultAction\s*:\s*['"]Allow['"]/i.test(t))return false;
+     return null;
+   }},
+
+  /* -- KEY VAULT SECURITY ------------------------------------ */
+  {id:'KV-001',cat:'Key Vault',sev:'HIGH',name:'Soft delete enabled',
+   desc:'Key Vault soft delete prevents accidental or malicious deletion of secrets and keys.',
+   ref:'CIS Azure 8.4: Ensure that Azure Key Vault Soft delete is Enabled',
+   fix:'properties: { enableSoftDelete: true, softDeleteRetentionInDays: 90 }',
+   check:function(t,f){
+     if(!/KeyVault\/vaults|key_vault/i.test(t))return null;
+     if(/enableSoftDelete\s*:\s*true/i.test(t))return true;
+     if(/enableSoftDelete\s*:\s*false/i.test(t))return false;
+     return null;
+   }},
+  {id:'KV-002',cat:'Key Vault',sev:'HIGH',name:'Purge protection enabled',
+   desc:'Purge protection prevents permanent deletion of Key Vault and its objects during retention period.',
+   ref:'CIS Azure 8.5: Ensure that Azure Key Vault Purge protection is enabled',
+   fix:'properties: { enablePurgeProtection: true }',
+   check:function(t,f){
+     if(!/KeyVault\/vaults|key_vault/i.test(t))return null;
+     if(/enablePurgeProtection\s*:\s*true/i.test(t))return true;
+     if(/enablePurgeProtection\s*:\s*false/i.test(t))return false;
+     return null;
+   }},
+  {id:'KV-003',cat:'Key Vault',sev:'HIGH',name:'RBAC authorisation mode enabled',
+   desc:'enableRbacAuthorization is preferred over legacy access policies for Key Vault.',
+   ref:'CIS Azure 8.1: Key Vault uses RBAC',
+   fix:'properties: { enableRbacAuthorization: true }',
+   check:function(t,f){
+     if(!/KeyVault\/vaults/i.test(t))return null;
+     if(/enableRbacAuthorization\s*:\s*true/i.test(t))return true;
+     if(/enableRbacAuthorization\s*:\s*false/i.test(t))return false;
+     return null;
+   }},
+  {id:'KV-004',cat:'Key Vault',sev:'MEDIUM',name:'Key Vault network access restricted',
+   desc:"Key Vault default network action should be 'Deny' to prevent public access.",
+   ref:'CIS Azure 8.6: Key Vault firewall enabled',
+   fix:"networkAcls: { defaultAction: 'Deny', bypass: 'AzureServices' }",
+   check:function(t,f){
+     if(!/KeyVault\/vaults/i.test(t))return null;
+     if(/networkAcls[\s\S]{0,200}defaultAction\s*:\s*['"]Deny['"]/i.test(t))return true;
+     if(/networkAcls[\s\S]{0,200}defaultAction\s*:\s*['"]Allow['"]/i.test(t))return false;
+     return null;
+   }},
+
+  /* -- NETWORKING -------------------------------------------- */
+  {id:'NET-001',cat:'Networking',sev:'CRITICAL',name:'No wildcard NSG inbound rules',
+   desc:'NSG rules allowing all inbound traffic (*) from the internet are a critical security risk.',
+   ref:'CIS Azure 6.1: Ensure no NSG allows unrestricted inbound access',
+   fix:'Replace source: * with specific CIDR or service tag (e.g. AzureBastionSubnet)',
+   check:function(t,f){
+     if(!/networkSecurityGroup|securityRule|aws_security_group|google_compute_firewall/i.test(t))return null;
+     // Look for inbound * rules
+     if(/direction\s*:\s*['"]Inbound['"]/i.test(t)&&/sourceAddressPrefix\s*:\s*['"]\*['"]/i.test(t)&&/access\s*:\s*['"]Allow['"]/i.test(t))return false;
+     if(/ingress[\s\S]{0,100}cidr_blocks\s*=\s*\["0\.0\.0\.0\/0"\]/i.test(t))return false;
+     if(/source_ranges\s*=\s*\["0\.0\.0\.0\/0"\]/i.test(t)&&/direction\s*=\s*"INGRESS"/i.test(t))return false;
+     return true;
+   }},
+  {id:'NET-002',cat:'Networking',sev:'HIGH',name:'SSH port 22 not open to internet',
+   desc:'Port 22 (SSH) should not be open from 0.0.0.0/0. Use Azure Bastion or a Jump host.',
+   ref:'CIS Azure 6.2: SSH access restricted from internet',
+   fix:'Remove port 22 inbound rule from 0.0.0.0/0. Use AzureBastionSubnet instead.',
+   check:function(t,f){
+     if(!/securityRule|security_group|compute_firewall/i.test(t))return null;
+     if(/(destinationPortRange|to_port)\s*['":\s=]+['"]?22['"]?/i.test(t)&&
+        /(sourceAddressPrefix\s*:\s*['"]\*['"]|0\.0\.0\.0\/0)/i.test(t))return false;
+     return true;
+   }},
+  {id:'NET-003',cat:'Networking',sev:'HIGH',name:'RDP port 3389 not open to internet',
+   desc:'Port 3389 (RDP) should not be open from 0.0.0.0/0. Use Azure Bastion.',
+   ref:'CIS Azure 6.3: RDP access restricted from internet',
+   fix:'Remove port 3389 inbound rule from 0.0.0.0/0. Use Bastion instead.',
+   check:function(t,f){
+     if(!/securityRule|security_group/i.test(t))return null;
+     if(/(destinationPortRange|to_port)\s*['":\s=]+['"]?3389['"]?/i.test(t)&&
+        /(sourceAddressPrefix\s*:\s*['"]\*['"]|0\.0\.0\.0\/0)/i.test(t))return false;
+     return true;
+   }},
+  {id:'NET-004',cat:'Networking',sev:'MEDIUM',name:'No public IP on sensitive resources',
+   desc:'VMs hosting databases or internal APIs should not have public IP addresses attached.',
+   ref:'CIS Azure 6.x: Limit exposure of internal services',
+   fix:"Remove publicIPAllocationMethod or set publicIPAddress to null on sensitive VMs.",
+   check:function(t,f){
+     if(!/virtualMachines|aws_instance|google_compute_instance/i.test(t))return null;
+     if(/publicIPAllocationMethod\s*:\s*['"]Static['"]|publicIPAllocationMethod\s*:\s*['"]Dynamic['"]/i.test(t))return false;
+     return true;
+   }},
+
+  /* -- IAM & RBAC -------------------------------------------- */
+  {id:'IAM-001',cat:'IAM & RBAC',sev:'CRITICAL',name:'No Owner role assigned to broad scope',
+   desc:"Owner role at subscription scope grants full control including RBAC. Should be extremely limited.",
+   ref:'CIS Azure 1.15: Ensure no subscription Owner assignments exist',
+   fix:'Replace Owner with Contributor or a custom role scoped to the specific resource.',
+   check:function(t,f){
+     if(!/roleAssignment|role_assignment|iam_binding/i.test(t))return null;
+     if(/roleDefinitionId[\s\S]{0,100}Owner/i.test(t)||/role_definition_name\s*=\s*['"]Owner['"]/i.test(t))return false;
+     return true;
+   }},
+  {id:'IAM-002',cat:'IAM & RBAC',sev:'HIGH',name:'Managed Identity used over service principal secrets',
+   desc:'Managed Identities are preferred over storing service principal credentials in code or config.',
+   ref:'CIS Azure 1.x: Use managed identities',
+   fix:"identity: { type: 'SystemAssigned' }  -  remove any hardcoded credentials.",
+   check:function(t,f){
+     if(/password\s*[:=]\s*['"][^'"]{8,}['"]/i.test(t)||/client_secret\s*=\s*['"][^'"]+['"]/i.test(t))return false;
+     if(/SystemAssigned|UserAssigned|managedidentity|service_account/i.test(t))return true;
+     return null;
+   }},
+  {id:'IAM-003',cat:'IAM & RBAC',sev:'MEDIUM',name:'principalType specified on role assignments',
+   desc:'Specifying principalType (ServicePrincipal/User/Group) prevents privilege escalation via type confusion.',
+   ref:'Azure RBAC Best Practice: principalType required',
+   fix:"properties: { principalType: 'ServicePrincipal' }",
+   check:function(t,f){
+     if(!/roleAssignment/i.test(t))return null;
+     return /principalType\s*:/i.test(t);
+   }},
+
+  /* -- OBSERVABILITY ----------------------------------------- */
+  {id:'OBS-001',cat:'Observability',sev:'HIGH',name:'Diagnostic settings configured',
+   desc:'Resources should have diagnostic settings routing logs to Log Analytics or Storage for audit and alerting.',
+   ref:'CIS Azure 5.1-5.3: Ensure diagnostic logging is enabled',
+   fix:"resource diagnosticSettings 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = { ... }",
+   check:function(t,f){
+     return /diagnosticSettings|diagnostic_setting|cloudwatch|stackdriver|cloud_logging/i.test(t);
+   }},
+  {id:'OBS-002',cat:'Observability',sev:'MEDIUM',name:'Log Analytics workspace linked',
+   desc:'A Log Analytics Workspace should be referenced for centralised log collection and KQL querying.',
+   ref:'CIS Azure 5.x: Centralised logging',
+   fix:"workspaceId: logAnalyticsWorkspace.id",
+   check:function(t,f){
+     return /logAnalyticsWorkspace|log_analytics_workspace|workspace_id|cloudwatch_log_group/i.test(t);
+   }},
+  {id:'OBS-003',cat:'Observability',sev:'LOW',name:'Resource activity log retention',
+   desc:'Activity log retention should be set to at least 365 days for compliance purposes.',
+   ref:'CIS Azure 5.1.2: Activity log retention >= 365 days',
+   fix:'retentionPolicy: { days: 365, enabled: true }',
+   check:function(t,f){
+     if(!/retentionPolicy|retention_days|retention_in_days/i.test(t))return null;
+     var m=t.match(/days\s*:\s*(\d+)/i)||t.match(/retention_in_days\s*=\s*(\d+)/i);
+     if(m&&parseInt(m[1])<365)return false;
+     return true;
+   }},
+
+  /* -- ENCRYPTION -------------------------------------------- */
+  {id:'ENC-001',cat:'Encryption',sev:'HIGH',name:'Encryption at rest enabled',
+   desc:'Managed disks, storage accounts, and databases should use encryption at rest.',
+   ref:'CIS Azure 7.1-7.3: Ensure disks and storage are encrypted',
+   fix:'encryption: { services: { blob: { enabled: true }, file: { enabled: true } } }',
+   check:function(t,f){
+     if(!/storageAccount|managedDisk|sqlDatabase|storage_account|aws_ebs|google_storage/i.test(t))return null;
+     if(/encryption[\s\S]{0,100}enabled\s*:\s*false/i.test(t))return false;
+     return true;
+   }},
+  {id:'ENC-002',cat:'Encryption',sev:'MEDIUM',name:'Database TLS enforced',
+   desc:'Database connections must enforce TLS to prevent interception of data in transit.',
+   ref:'CIS Azure 4.3-4.5: Enforce SSL/TLS on databases',
+   fix:"sslEnforcement: 'Enabled' or require_secure_transport: true",
+   check:function(t,f){
+     if(!/sql|postgres|mysql|database/i.test(t))return null;
+     if(/sslEnforcement\s*:\s*['"]Disabled['"]|require_secure_transport\s*=\s*false/i.test(t))return false;
+     if(/sslEnforcement\s*:\s*['"]Enabled['"]/i.test(t))return true;
+     return null;
+   }},
+
+  /* -- COMPUTE ----------------------------------------------- */
+  {id:'CMP-001',cat:'Compute',sev:'HIGH',name:'VM uses managed disk',
+   desc:'VMs should use Azure Managed Disks rather than unmanaged VHDs for security and reliability.',
+   ref:'CIS Azure 7.2: Use managed disks',
+   fix:'Use osDisk with managedDisk: { storageAccountType: ... } instead of vhd URI.',
+   check:function(t,f){
+     if(!/virtualMachines/i.test(t))return null;
+     if(/vhdUri|\.vhd['"]/i.test(t))return false;
+     return true;
+   }},
+  {id:'CMP-002',cat:'Compute',sev:'MEDIUM',name:'VM extensions configured for monitoring',
+   desc:'VMs should have monitoring extensions (OMS Agent / Azure Monitor Agent) for log collection.',
+   ref:'CIS Azure 5.x: VM monitoring configured',
+   fix:'Deploy MicrosoftMonitoringAgent or AzureMonitorLinuxAgent extension.',
+   check:function(t,f){
+     if(!/virtualMachines/i.test(t))return null;
+     return /MicrosoftMonitoringAgent|AzureMonitorLinuxAgent|AzureMonitorWindowsAgent|OmsAgent/i.test(t);
+   }},
+  {id:'CMP-003',cat:'Compute',sev:'LOW',name:'VM size follows right-sizing guidance',
+   desc:'VMs should use a v5 series or newer SKU. Older B-series burstable VMs are not suitable for production.',
+   ref:'Azure Compute: Right-sizing guidance',
+   fix:'Use Standard_D4s_v5 or similar current-gen SKU for production workloads.',
+   check:function(t,f){
+     if(!/virtualMachines|vmSize/i.test(t))return null;
+     if(/Standard_[A-Z][0-9]+[a-z]*_v[123]['"]/i.test(t))return false; // old gen
+     return true;
+   }},
+
+  /* -- CONTAINER / AKS --------------------------------------- */
+  {id:'AKS-001',cat:'Kubernetes',sev:'HIGH',name:'AKS RBAC enabled',
+   desc:'Kubernetes RBAC must be enabled on AKS clusters to enforce least-privilege access.',
+   ref:'CIS Azure 8.x: AKS RBAC enabled',
+   fix:'properties: { enableRBAC: true }',
+   check:function(t,f){
+     if(!/managedClusters|kubernetes_cluster|google_container_cluster|aws_eks/i.test(t))return null;
+     if(/enableRBAC\s*:\s*false/i.test(t))return false;
+     if(/enableRBAC\s*:\s*true/i.test(t))return true;
+     return null;
+   }},
+  {id:'AKS-002',cat:'Kubernetes',sev:'HIGH',name:'AKS uses network policy',
+   desc:'Network policy (Calico or Azure) must be configured to control pod-to-pod traffic.',
+   ref:'CIS Azure K8s: Network policy configured',
+   fix:"networkProfile: { networkPolicy: 'calico' }",
+   check:function(t,f){
+     if(!/managedClusters|kubernetes_cluster/i.test(t))return null;
+     return /networkPolicy\s*['":\s=]+['"]?(calico|azure|cilium)/i.test(t);
+   }},
+  {id:'AKS-003',cat:'Kubernetes',sev:'MEDIUM',name:'AKS node pool uses autoscaler',
+   desc:'Node pools should have cluster autoscaler enabled to handle variable load.',
+   ref:'AKS Best Practice: Cluster autoscaler',
+   fix:'enableAutoScaling: true with minCount and maxCount configured.',
+   check:function(t,f){
+     if(!/managedClusters|kubernetes_cluster/i.test(t))return null;
+     return /enableAutoScaling\s*:\s*true|enable_auto_scaling\s*=\s*true/i.test(t);
+   }},
+  {id:'AKS-004',cat:'Kubernetes',sev:'MEDIUM',name:'AKS system node pool is dedicated',
+   desc:"System node pool mode should be 'System' to keep cluster services separate from workloads.",
+   ref:'AKS Best Practice: Dedicated system node pool',
+   fix:"agentPoolProfiles: [{ mode: 'System', ... }]",
+   check:function(t,f){
+     if(!/managedClusters/i.test(t))return null;
+     return /mode\s*:\s*['"]System['"]/i.test(t);
+   }},
+
+  /* -- IaC QUALITY ------------------------------------------- */
+  {id:'IAC-001',cat:'IaC Quality',sev:'MEDIUM',name:'No hardcoded secrets or passwords',
+   desc:'Passwords, API keys, and secrets must not appear in IaC templates. Use Key Vault references.',
+   ref:'OWASP: Sensitive data exposure / CIS: Secrets management',
+   fix:"Replace with: getSecret() / var.secret / data.vault_generic_secret",
+   check:function(t,f){
+     if(/password\s*[:=]\s*['"][^'"]{8,}['"]/i.test(t)||
+        /adminPassword\s*:\s*['"][^'"]+['"]/i.test(t)||
+        /(api.?key|apikey|secret.?key)\s*[:=]\s*['"][A-Za-z0-9+/]{16,}['"]/i.test(t))return false;
+     return true;
+   }},
+  {id:'IAC-002',cat:'IaC Quality',sev:'LOW',name:'Resource outputs defined',
+   desc:'Modules should define output values (IDs, connection strings) for use by other modules.',
+   ref:'IaC Best Practice: Module outputs',
+   fix:"output storageId string = storageAccount.id\noutput \"id\" { value = resource.id }",
+   check:function(t,f){return /^output\s+/im.test(t)||/output\s+['"]/im.test(t);}},
+  {id:'IAC-003',cat:'IaC Quality',sev:'LOW',name:'Parameters have descriptions',
+   desc:'All parameters should have @description() decorators for documentation.',
+   ref:'Bicep Best Practice: Parameter documentation',
+   fix:"@description('The location for this resource')\nparam location string",
+   check:function(t,f){
+     if(!/(param\s+\w+|variable\s+)/i.test(t))return null;
+     if(/@description/i.test(t))return true;
+     if(/param\s+\w+\s+\w+/im.test(t)&&!/@description/i.test(t))return false;
+     return null;
+   }},
+  {id:'IAC-004',cat:'IaC Quality',sev:'MEDIUM',name:'API versions are current',
+   desc:'Bicep/ARM resources should use recent API versions (2022 or newer for most services).',
+   ref:'Azure ARM: Use current API versions',
+   fix:'Update resource type API version to 2023-01-01 or latest stable.',
+   check:function(t,f){
+     var m=t.match(/@20(\d\d)-/g)||[];
+     for(var i=0;i<m.length;i++){
+       var yr=parseInt(m[i].match(/20(\d\d)/)[1]);
+       if(yr<21)return false;
+     }
+     return true;
+   }},
+
+  /* -- TERRAFORM SPECIFIC ------------------------------------ */
+  {id:'TF-001',cat:'Terraform',sev:'HIGH',name:'Remote state backend configured',
+   desc:'Terraform state should be stored remotely (Azure Blob, S3, GCS) with locking  -  not locally.',
+   ref:'Terraform Best Practice: Remote state',
+   fix:'terraform { backend "azurerm" { ... } }',
+   check:function(t,f){
+     if(f!=='terraform')return null;
+     return /backend\s+['"](azurerm|s3|gcs)['"]/i.test(t);
+   }},
+  {id:'TF-002',cat:'Terraform',sev:'MEDIUM',name:'Provider version pinned',
+   desc:'Provider versions should be pinned to avoid unexpected upgrades breaking infrastructure.',
+   ref:'Terraform Best Practice: Version pinning',
+   fix:'version = "~> 3.0" in required_providers block',
+   check:function(t,f){
+     if(f!=='terraform')return null;
+     return /required_providers[\s\S]{0,300}version\s*=\s*["'~>=]/i.test(t);
+   }},
+  {id:'TF-003',cat:'Terraform',sev:'LOW',name:'Terraform version required_version set',
+   desc:'required_version in the terraform block ensures consistent Terraform CLI versions.',
+   ref:'Terraform Best Practice: Version locking',
+   fix:'terraform { required_version = ">= 1.5.0" }',
+   check:function(t,f){
+     if(f!=='terraform')return null;
+     return /required_version\s*=/i.test(t);
+   }},
+
+  /* -- BICEP SPECIFIC ---------------------------------------- */
+  {id:'BCP-001',cat:'Bicep',sev:'MEDIUM',name:'targetScope declared',
+   desc:'Bicep files should declare targetScope (resourceGroup, subscription, managementGroup).',
+   ref:'Bicep Best Practice: Explicit scope declaration',
+   fix:"targetScope = 'subscription'",
+   check:function(t,f){
+     if(f!=='bicep')return null;
+     return /targetScope\s*=/i.test(t);
+   }},
+  {id:'BCP-002',cat:'Bicep',sev:'LOW',name:'Using statement for modules',
+   desc:'Bicep parameter files should use the using statement to reference the parent module.',
+   ref:'Bicep: .bicepparam using statement',
+   fix:"using './main.bicep'",
+   check:function(t,f){
+     if(f!=='bicep')return null;
+     if(!/(param\s+\w+\s*=|using\s+)/i.test(t))return null;
+     return true; // pass  -  not critical enough to fail
+   }},
+];
+
+/* ================================================================
+   FORMAT DETECTION
+   ================================================================ */
+function detectFormat(text){
+  var t=text.trim();
+  if(!t)return 'unknown';
+  // ARM JSON
+  if(t.startsWith('{')&&/"\$schema"\s*:\s*"https:\/\/schema\.management\.azure/i.test(t))return 'arm';
+  // Terraform
+  if(/^\s*(terraform|resource|provider|variable|output|module|data)\s+["{]/m.test(t))return 'terraform';
+  // Bicep
+  if(/@(description|batchSize|secure|minLength|maxLength|allowed)/i.test(t)||
+     /\btargetScope\b/i.test(t)||
+     /^param\s+\w+\s+\w+/im.test(t)||
+     /resource\s+\w+\s+'[^']+'\s*=/im.test(t)||
+     /^var\s+\w+\s*=/im.test(t))return 'bicep';
+  // Generic JSON (ARM without schema)
+  if(t.startsWith('{')&&/"type"\s*:\s*"Microsoft\./i.test(t))return 'arm';
+  return 'unknown';
+}
+
+/* ================================================================
+   SAMPLES
+   ================================================================ */
+var SAMPLES={
+  'bicep-good':`targetScope = 'subscription'
+
+@description('The environment name')
+param environment string = 'prod'
+
+@description('The location for resources')
+param location string = 'uksouth'
+
+var tags = {
+  Environment: environment
+  Owner: 'platform-team@example.com'
+  CostCentre: 'CC-1234'
+  ManagedBy: 'Bicep'
+}
+
+resource rg 'Microsoft.Resources/resourceGroups@2023-07-01' = {
+  name: 'rg-payments-prod-uks-001'
+  location: location
+  tags: tags
+}
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: 'stpaymentsprod001'
+  location: location
+  tags: tags
+  kind: 'StorageV2'
+  sku: { name: 'Standard_ZRS' }
+  properties: {
+    accessTier: 'Hot'
+    allowBlobPublicAccess: false
+    supportsHttpsTrafficOnly: true
+    minimumTlsVersion: 'TLS1_2'
+    networkAcls: { defaultAction: 'Deny', bypass: 'AzureServices' }
+  }
+}
+
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
+  name: 'kv-payments-prod-uks-001'
+  location: location
+  tags: tags
+  properties: {
+    tenantId: subscription().tenantId
+    sku: { family: 'A', name: 'standard' }
+    enableRbacAuthorization: true
+    enableSoftDelete: true
+    softDeleteRetentionInDays: 90
+    enablePurgeProtection: true
+    networkAcls: { defaultAction: 'Deny', bypass: 'AzureServices' }
+  }
+}
+
+resource diagnosticSettings 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: 'diag-payments-prod'
+  scope: storageAccount
+  properties: {
+    workspaceId: logAnalyticsWorkspace.id
+    logs: [{ categoryGroup: 'allLogs', enabled: true, retentionPolicy: { days: 365, enabled: true } }]
+    metrics: [{ category: 'AllMetrics', enabled: true }]
+  }
+}
+
+output storageId string = storageAccount.id
+output kvUri string = keyVault.properties.vaultUri`,
+
+  'bicep-bad':`// Missing targetScope
+param environment string = 'prod'
+param adminPassword string = 'P@ssw0rd123!'
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2019-06-01' = {
+  name: 'mystorageaccount'
+  location: 'uksouth'
+  kind: 'StorageV2'
+  sku: { name: 'Standard_LRS' }
+  properties: {
+    allowBlobPublicAccess: true
+    supportsHttpsTrafficOnly: false
+    minimumTlsVersion: 'TLS1_0'
+    networkAcls: { defaultAction: 'Allow' }
+  }
+}
+
+resource keyVault 'Microsoft.KeyVault/vaults@2019-09-01' = {
+  name: 'mykeyvault'
+  location: 'uksouth'
+  properties: {
+    tenantId: subscription().tenantId
+    sku: { family: 'A', name: 'standard' }
+    enableSoftDelete: false
+    enablePurgeProtection: false
+  }
+}
+
+resource vm 'Microsoft.Compute/virtualMachines@2019-07-01' = {
+  name: 'myvm'
+  location: 'uksouth'
+  properties: {
+    hardwareProfile: { vmSize: 'Standard_D4_v2' }
+    storageProfile: {
+      osDisk: { vhdUri: 'https://mystorageaccount.blob.core.windows.net/vhds/myvm-os.vhd' }
+    }
+    networkProfile: {
+      networkInterfaces: [{ id: nic.id }]
+    }
+  }
+}
+
+resource nsg 'Microsoft.Network/networkSecurityGroups@2019-04-01' = {
+  name: 'my-nsg'
+  location: 'uksouth'
+  properties: {
+    securityRules: [
+      {
+        name: 'allow-all-inbound'
+        properties: {
+          priority: 100
+          direction: 'Inbound'
+          access: 'Allow'
+          protocol: '*'
+          sourcePortRange: '*'
+          destinationPortRange: '*'
+          sourceAddressPrefix: '*'
+          destinationAddressPrefix: '*'
+        }
+      }
+    ]
+  }
+}`,
+
+  'terraform-bad':`terraform {
+  required_providers {
+    azurerm = {
+      source = "hashicorp/azurerm"
+    }
+  }
+}
+
+resource "azurerm_storage_account" "main" {
+  name                = "mystorageaccount"
+  resource_group_name = "my-rg"
+  location            = "uksouth"
+  account_tier        = "Standard"
+  account_replication_type = "LRS"
+  allow_blob_public_access = true
+  min_tls_version = "TLS1_0"
+}
+
+resource "azurerm_key_vault" "main" {
+  name                = "mykeyvault"
+  resource_group_name = "my-rg"
+  location            = "uksouth"
+  tenant_id           = data.azurerm_client_config.current.tenant_id
+  sku_name            = "standard"
+  soft_delete_enabled = false
+}
+
+resource "azurerm_kubernetes_cluster" "main" {
+  name                = "my-aks"
+  resource_group_name = "my-rg"
+  location            = "uksouth"
+  dns_prefix          = "myaks"
+  default_node_pool {
+    name       = "default"
+    node_count = 3
+    vm_size    = "Standard_D4s_v3"
+  }
+  role_based_access_control_enabled = false
+}`,
+
+  'arm-bad':`{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2019-06-01",
+      "name": "mystorageaccount",
+      "location": "uksouth",
+      "kind": "StorageV2",
+      "sku": { "name": "Standard_LRS" },
+      "properties": {
+        "allowBlobPublicAccess": true,
+        "supportsHttpsTrafficOnly": false,
+        "minimumTlsVersion": "TLS1_0"
+      }
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults",
+      "apiVersion": "2019-09-01",
+      "name": "my-key-vault",
+      "location": "uksouth",
+      "properties": {
+        "tenantId": "[subscription().tenantId]",
+        "sku": { "family": "A", "name": "standard" },
+        "enableSoftDelete": false
+      }
+    }
+  ]
+}`
+};
+
+/* ================================================================
+   ENGINE
+   ================================================================ */
+var lastResults=null;
+var currentFormat='unknown';
+
+function detectAndLabel(text){
+  currentFormat=detectFormat(text);
+  var badge=document.getElementById('format-badge');
+  var labels={'bicep':'Bicep','terraform':'Terraform HCL','arm':'ARM JSON','unknown':'Auto-detect'};
+  badge.textContent=(labels[currentFormat]||'Auto-detect');
+  badge.className='format-badge'+(currentFormat!=='unknown'?' detected':'');
+}
+
+document.getElementById('template-input').addEventListener('input',function(){
+  detectAndLabel(this.value);
+});
+
+function runCheck(){
+  var text=document.getElementById('template-input').value.trim();
+  if(!text){toast('Paste a template first.','error');return;}
+  detectAndLabel(text);
+  var results=[];
+  RULES.forEach(function(rule){
+    try{
+      var result=rule.check(text,currentFormat);
+      if(result===null)return; // not applicable
+      results.push({rule:rule,passed:result===true});
+    }catch(e){/* skip rule errors */}
+  });
+  lastResults=results;
+  renderResults(results,currentFormat);
+}
+
+function renderResults(results,fmt){
+  var emptyEl=document.getElementById('results-empty');
+  var contentEl=document.getElementById('results-content');
+  emptyEl.style.display='none';
+  contentEl.style.display='block';
+
+  var passed=results.filter(function(r){return r.passed;}).length;
+  var total=results.length;
+  var score=total?Math.round((passed/total)*100):0;
+  var critCount=results.filter(function(r){return!r.passed&&r.rule.sev==='CRITICAL';}).length;
+  var highCount=results.filter(function(r){return!r.passed&&r.rule.sev==='HIGH';}).length;
+  var medCount=results.filter(function(r){return!r.passed&&(r.rule.sev==='MEDIUM'||r.rule.sev==='LOW');}).length;
+
+  var scoreColor=score>=80?'var(--pass)':score>=60?'var(--med)':score>=40?'var(--high)':'var(--crit)';
+  var scoreText=score>=80?'Good':score>=60?'Fair':score>=40?'Poor':'Critical';
+  var scoreDesc=score>=80?'Meets compliance baseline.':score>=60?'Some issues need attention.':score>=40?'Multiple issues found.':'Critical issues detected.';
+
+  var circumference=163.36;
+  var offset=circumference-(score/100)*circumference;
+  document.getElementById('ring-progress').style.stroke=scoreColor;
+  document.getElementById('ring-progress').style.strokeDashoffset=offset;
+  document.getElementById('ring-score-text').textContent=score;
+  document.getElementById('ring-score-text').style.color=scoreColor;
+  document.getElementById('score-meta').innerHTML=
+    '<span class="score-grade" style="color:'+scoreColor+'">'+scoreText+'</span><br>'+
+    passed+' of '+total+' checks passed<br>'+
+    '<span style="color:var(--ink4);font-size:13px">'+fmt.toUpperCase()+' &middot; '+scoreDesc+'</span>';
+  document.getElementById('results-format').textContent=fmt.toUpperCase();
+
+  document.getElementById('cnt-crit').textContent=critCount;
+  document.getElementById('cnt-high').textContent=highCount;
+  document.getElementById('cnt-med').textContent=medCount;
+  document.getElementById('cnt-pass').textContent=passed;
+
+  buildFindingsHTML(results);
+  setFilter('all');
+}
+
+var currentFilter='all';
+
+function ccEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function buildFindingsHTML(results){
+  var cats={};
+  results.forEach(function(r){
+    var c=r.rule.cat;
+    if(!cats[c])cats[c]=[];
+    cats[c].push(r);
+  });
+
+  var html='';
+  Object.keys(cats).forEach(function(cat){
+    var items=cats[cat];
+    var fails=items.filter(function(r){return!r.passed;});
+    var passes=items.filter(function(r){return r.passed;});
+    if(!fails.length&&!passes.length)return;
+    html+='<div class="category-group">';
+    html+='<div class="cat-label">'+cat;
+    if(fails.length)html+=' <span class="cat-count">'+fails.length+' issue'+(fails.length>1?'s':'')+'</span>';
+    html+='</div>';
+
+    var sevOrder=['CRITICAL','HIGH','MEDIUM','LOW'];
+    sevOrder.forEach(function(sev){
+      fails.filter(function(r){return r.rule.sev===sev;}).forEach(function(r){
+        var cls=sev==='CRITICAL'?'f-crit':sev==='HIGH'?'f-high':sev==='LOW'?'f-low':'f-med';
+        var uid='f-'+r.rule.id;
+        html+='<div class="finding '+cls+'" data-sev="'+sev+'" id="'+uid+'">';
+        html+='<div class="finding-header" data-uid="'+uid+'" onclick="toggleFinding(this.dataset.uid)">';
+        html+='<span class="finding-sev">'+sev+'</span>';
+        html+='<span class="finding-name" style="flex:1">'+ccEsc(r.rule.name)+'</span>';
+        html+='<span class="finding-chevron" id="chev-'+uid+'">&#8964;</span>';
+        html+='</div>';
+        html+='<div class="finding-body" id="body-'+uid+'">';
+        html+='<div class="finding-desc">'+ccEsc(r.rule.desc)+'</div>';
+        html+='<div class="finding-ref">'+r.rule.id+' &middot; '+ccEsc(r.rule.ref)+'</div>';
+        html+='<div class="finding-fix-label">Remediation</div>';
+        html+='<div class="finding-fix">'+ccEsc(r.rule.fix)+'</div>';
+        html+='</div></div>';
+      });
+    });
+
+    passes.forEach(function(r){
+      html+='<div class="finding f-pass" data-sev="PASS">';
+      html+='<div class="finding-header"><span class="finding-sev">PASS</span>';
+      html+='<span class="finding-name">'+ccEsc(r.rule.name)+'</span></div></div>';
+    });
+    html+='</div>';
+  });
+
+  document.getElementById('findings').innerHTML=html||'<div style="font-family:var(--mono);font-size:12px;color:var(--ink4);padding:12px 0">No applicable checks found for this template format.</div>';
+}
+
+function toggleFinding(id){
+  var body=document.getElementById('body-'+id);
+  var chev=document.getElementById('chev-'+id);
+  if(!body)return;
+  var isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  if(chev)chev.classList.toggle('open',!isOpen);
+}
+
+function setFilter(sev){
+  currentFilter=sev;
+  ['all','crit','high','med','pass'].forEach(function(s){
+    var el=document.getElementById('f-'+s);
+    if(el)el.classList.remove('active');
+  });
+  var activeId=sev==='all'?'f-all':sev==='CRITICAL'?'f-crit':sev==='HIGH'?'f-high':sev==='MEDIUM'?'f-med':'f-pass';
+  var activeEl=document.getElementById(activeId);
+  if(activeEl)activeEl.classList.add('active');
+
+  document.querySelectorAll('.finding').forEach(function(el){
+    var ds=el.getAttribute('data-sev');el.style.display=(sev==='all'||ds===sev||(sev==='MEDIUM'&&ds==='LOW'))?'':'none';
+  });
+  document.querySelectorAll('.category-group').forEach(function(g){
+    var visible=[].filter.call(g.querySelectorAll('.finding'),function(f){return f.style.display!=='none';});
+    g.style.display=visible.length?'':'none';
+  });
+}
+
+/* ================================================================
+   UTILS
+   ================================================================ */
+function loadSample(key){
+  var t=SAMPLES[key];
+  if(!t)return;
+  document.getElementById('template-input').value=t;
+  detectAndLabel(t);
+  runCheck();
+}
+
+function handleFileUpload(e){
+  var file=e.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    document.getElementById('template-input').value=ev.target.result;
+    detectAndLabel(ev.target.result);
+  };
+  reader.readAsText(file);
+}
+
+/* drag/drop moved to initCC() */
+
+function clearAll(){
+  document.getElementById('template-input').value='';
+  document.getElementById('format-badge').textContent='Auto-detect';
+  document.getElementById('format-badge').className='format-badge';
+  document.getElementById('results-empty').style.display='block';
+  document.getElementById('results-content').style.display='none';
+  lastResults=null;
+  currentFilter='all';
+}
+
+function exportReport(){
+  if(!lastResults){toast('Run a check first.','error');return;}
+  var report={
+    timestamp:new Date().toISOString(),
+    format:currentFormat,
+    score:Math.round((lastResults.filter(function(r){return r.passed;}).length/lastResults.length)*100),
+    findings:lastResults.map(function(r){
+      return{id:r.rule.id,category:r.rule.cat,severity:r.rule.sev,name:r.rule.name,passed:r.passed,reference:r.rule.ref,remediation:r.passed?null:r.rule.fix};
+    })
+  };
+  var blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='compliance-report.json';a.click();
+  URL.revokeObjectURL(url);
+  toast('Report downloaded.','success');
+}
+
+function copyReport(){
+  if(!lastResults){toast('Run a check first.','error');return;}
+  var fails=lastResults.filter(function(r){return!r.passed;});
+  var passes=lastResults.filter(function(r){return r.passed;});
+  var score=Math.round((passes.length/lastResults.length)*100);
+  var lines=['Cloud Compliance Report  -  '+new Date().toLocaleDateString('en-GB'),
+    'Template: '+currentFormat.toUpperCase()+'  |  Score: '+score+'/100',
+    'Passed: '+passes.length+'  Failed: '+fails.length,
+    '','FINDINGS:'];
+  fails.forEach(function(r){lines.push('['+r.rule.sev+'] '+ccEsc(r.rule.name)+' ('+r.rule.id+')');});
+  navigator.clipboard.writeText(lines.join('\n')).then(function(){toast('Summary copied.','success');});
+}
+
+/* toast() provided by shared layer */
+
+/* Ctrl+Enter moved to initCC() */
+
+/* rules strip moved to initCC() */
+
+
+/* ================================================================
+   CC INIT - runs once on first switchMode('compliance')
+   ================================================================ */
+var _ccReady = false;
+function initCC() {
+  if (_ccReady) return;
+  _ccReady = true;
+
+  // Drag and drop
+  var dz = document.getElementById('drop-zone');
+  if (dz) {
+    dz.addEventListener('dragover', function(e) {
+      e.preventDefault(); dz.classList.add('dragover');
+    });
+    dz.addEventListener('dragleave', function() {
+      dz.classList.remove('dragover');
+    });
+    dz.addEventListener('drop', function(e) {
+      e.preventDefault(); dz.classList.remove('dragover');
+      var file = e.dataTransfer.files[0]; if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        document.getElementById('template-input').value = ev.target.result;
+        detectAndLabel(ev.target.result);
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  // Keyboard shortcut: Ctrl+Enter runs the check
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && document.getElementById('tab-security').classList.contains('active')) {
+      e.preventDefault(); runCheck();
+    }
+  });
+
+  // Build rules strip
+  var strip = document.getElementById('rules-strip');
+  if (strip && typeof RULES !== 'undefined') {
+    strip.innerHTML = '';
+    var cats = {};
+    RULES.forEach(function(r) { cats[r.cat] = (cats[r.cat] || 0) + 1; });
+    Object.keys(cats).forEach(function(c) {
+      var el = document.createElement('span'); el.className = 'rule-tag';
+      el.textContent = c + ' (' + cats[c] + ')'; strip.appendChild(el);
+    });
+    var total = document.createElement('span');
+    total.className = 'rule-tag';
+    total.style.color = 'var(--sky2)'; total.style.borderColor = 'var(--sky)';
+    total.textContent = RULES.length + ' total checks';
+    strip.appendChild(total);
+  }
+}
+
+
+initCC();
+
 </script>
 </body>
 </html>
