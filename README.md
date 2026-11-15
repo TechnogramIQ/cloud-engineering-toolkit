@@ -109,7 +109,7 @@ Lookup tables for Azure regions, well-known network ports and common Azure servi
 
 ## How to use it
 
-**Online:** open the [live site](https://janeologhadien.github.io/cloud-engineering-toolkit/). It works on desktop and mobile.
+**Online:** open the [live site](https://janeologhadien.github.io/cloud-engineering-toolkit/). It works on desktop and mobile. Use the **Tools** menu (on the left on desktop, along the top on mobile) to switch between categories.
 
 **Offline:** download `index.html` and open it in any modern browser. There is no server, build step or install.
 
