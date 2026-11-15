@@ -1536,7 +1536,6 @@ function switchCloud(prefix,cloud,btn){
 function switchNamingCloud(c,b){switchCloud('naming',c,b);}
 function switchVnetCloud(c,b){currentVnetCloud=c;/* cloud affects output label */}
 function switchFwCloud(c,b){currentFwCloud=c;b.parentElement.querySelectorAll('.ctab').forEach(function(x){x.className='ctab';});b.classList.add('active-'+c);}
-function switchTfCloud(c,b){currentTfCloud=c;b.parentElement.querySelectorAll('.ctab').forEach(function(x){x.className='ctab';});b.classList.add('active-'+c);}
 function switchBackendCloud(c,b){
   ['az','aws','gcp'].forEach(function(x){var el=document.getElementById('backend-'+x);if(el)el.classList.toggle('visible',x===c);});
   b.parentElement.querySelectorAll('.ctab').forEach(function(x){x.className='ctab';});
@@ -1895,17 +1894,6 @@ function generateParams(){
   else{var obj={};params.forEach(function(p){obj[p.k]={value:p.v};});show('output-bicepparams','// '+env+'.parameters.json\n'+JSON.stringify({'$schema':'https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#',contentVersion:'1.0.0.0',parameters:obj},null,2));}
 }
 
-function scaffoldTf(){
-  var res=document.getElementById('tf-resource').value;
-  var name=document.getElementById('tf-name').value;
-  var cloud=currentTfCloud;
-  var providers={az:'azurerm',aws:'aws',gcp:'google'};
-  var regions={az:'"uksouth"',aws:'"eu-west-2"',gcp:'"europe-west2"'};
-  var provider=providers[cloud];
-  var extra='';
-  if(res.startsWith('google_storage_bucket')){extra='\n  location = "EU"';}
-  show('output-tfmodule','# modules/'+name+'/main.tf\nterraform {\n  required_providers {\n    '+provider+' = {\n      source  = "hashicorp/'+provider+'"\n      version = "~> 5.0"\n    }\n  }\n}\n\nresource "'+res+'" "this" {\n  name   = var.name\n  '+(cloud==='az'?'location            = var.location\n  resource_group_name = var.resource_group_name':cloud==='aws'?'region = var.region':'project = var.project\n  region  = var.region')+extra+'\n  tags   = var.tags\n}\n\n# modules/'+name+'/variables.tf\nvariable "name"   {}\n'+(cloud==='az'?'variable "location"            { default = '+regions[cloud]+' }\nvariable "resource_group_name" {}':cloud==='aws'?'variable "region"  { default = '+regions[cloud]+' }':'variable "project" {}\nvariable "region"  { default = '+regions[cloud]+' }')+'\nvariable "tags"   { default = {} }\n\n# modules/'+name+'/outputs.tf\noutput "id"   { value = '+res+'.this.id }\noutput "name" { value = '+res+'.this.'+res.startsWith('aws_s3')?'bucket':'name'+' }');
-}
 
 function generateBackend(){
   var cl=currentBackendCloud;
@@ -2575,6 +2563,68 @@ document.addEventListener('click',function(){setTimeout(addCloudToggles,50);});
     });
   });
 })();
+/* ====== TERRAFORM MODULE SCAFFOLD (rewritten) ====== */
+var TF_PROV={az:{p:'azurerm',v:'>= 4.0'},aws:{p:'aws',v:'>= 5.0'},gcp:{p:'google',v:'>= 6.0'}};
+var TF_RES={
+ az:{
+  azurerm_resource_group:{label:'Resource group',body:'  name     = var.name\n  location = var.location\n  tags     = var.tags',vars:['name','location','tags'],out:['id','name']},
+  azurerm_virtual_network:{label:'Virtual network (VNet)',body:'  name                = var.name\n  location            = var.location\n  resource_group_name = var.resource_group_name\n  address_space       = var.address_space\n  tags                = var.tags',vars:['name','location','resource_group_name','address_space','tags'],out:['id','name']},
+  azurerm_storage_account:{label:'Storage account',body:'  name                     = var.name # 3-24 lowercase letters and numbers\n  resource_group_name      = var.resource_group_name\n  location                 = var.location\n  account_tier             = "Standard"\n  account_replication_type = "LRS"\n  min_tls_version          = "TLS1_2"\n  tags                     = var.tags',vars:['name','location','resource_group_name','tags'],out:['id','name']},
+  azurerm_kubernetes_cluster:{label:'AKS cluster',body:'  name                = var.name\n  location            = var.location\n  resource_group_name = var.resource_group_name\n  dns_prefix          = var.name\n\n  default_node_pool {\n    name       = "system"\n    node_count = var.node_count\n    vm_size    = var.vm_size\n  }\n\n  identity {\n    type = "SystemAssigned"\n  }\n\n  tags = var.tags',vars:['name','location','resource_group_name','node_count','vm_size','tags'],out:['id','name']}
+ },
+ aws:{
+  aws_vpc:{label:'VPC',body:'  cidr_block           = var.cidr_block\n  enable_dns_support   = true\n  enable_dns_hostnames = true\n  tags                 = merge(var.tags, { Name = var.name })',vars:['name','cidr_block','tags'],out:['id','arn']},
+  aws_s3_bucket:{label:'S3 bucket',body:'  bucket = var.name # must be globally unique\n  tags   = var.tags',vars:['name','tags'],out:['id','arn']},
+  aws_eks_cluster:{label:'EKS cluster',body:'  name     = var.name\n  role_arn = var.cluster_role_arn\n\n  vpc_config {\n    subnet_ids = var.subnet_ids\n  }\n\n  tags = var.tags',vars:['name','cluster_role_arn','subnet_ids','tags'],out:['id','arn','endpoint']},
+  aws_iam_role:{label:'IAM role',body:'  name               = var.name\n  assume_role_policy = var.assume_role_policy\n  tags               = var.tags',vars:['name','assume_role_policy','tags'],out:['id','arn']}
+ },
+ gcp:{
+  google_compute_network:{label:'VPC network',body:'  name                    = var.name\n  project                 = var.project\n  auto_create_subnetworks = false',vars:['name','project'],out:['id','name']},
+  google_storage_bucket:{label:'Cloud Storage bucket',body:'  name                        = var.name # must be globally unique\n  project                     = var.project\n  location                    = var.location\n  uniform_bucket_level_access = true\n  labels                      = var.labels',vars:['name','project','location_gcs','labels'],out:['id','name','url']},
+  google_container_cluster:{label:'GKE cluster',body:'  name               = var.name\n  project            = var.project\n  location           = var.region\n  initial_node_count = var.node_count\n  resource_labels    = var.labels',vars:['name','project','region','node_count','labels'],out:['id','name','endpoint']},
+  google_service_account:{label:'Service account',body:'  account_id   = var.name # 6-30 lowercase letters, digits, hyphens\n  project      = var.project\n  display_name = var.name',vars:['name','project'],out:['id','email']}
+ }
+};
+var TF_VAR={
+ name:'variable "name" {\n  description = "Resource name"\n  type        = string\n}',
+ location:'variable "location" {\n  description = "Azure region"\n  type        = string\n  default     = "uksouth"\n}',
+ resource_group_name:'variable "resource_group_name" {\n  description = "Existing resource group"\n  type        = string\n}',
+ address_space:'variable "address_space" {\n  type    = list(string)\n  default = ["10.0.0.0/16"]\n}',
+ node_count:'variable "node_count" {\n  type    = number\n  default = 2\n}',
+ vm_size:'variable "vm_size" {\n  type    = string\n  default = "Standard_D2s_v5"\n}',
+ tags:'variable "tags" {\n  type    = map(string)\n  default = {}\n}',
+ cidr_block:'variable "cidr_block" {\n  type    = string\n  default = "10.0.0.0/16"\n}',
+ cluster_role_arn:'variable "cluster_role_arn" {\n  description = "IAM role ARN for the EKS control plane"\n  type        = string\n}',
+ subnet_ids:'variable "subnet_ids" {\n  type = list(string)\n}',
+ assume_role_policy:'variable "assume_role_policy" {\n  description = "JSON trust policy"\n  type        = string\n}',
+ project:'variable "project" {\n  description = "GCP project ID"\n  type        = string\n}',
+ region:'variable "region" {\n  type    = string\n  default = "europe-west2"\n}',
+ location_gcs:'variable "location" {\n  type    = string\n  default = "EU"\n}',
+ labels:'variable "labels" {\n  type    = map(string)\n  default = {}\n}'
+};
+function fillTfResources(){
+  var sel=document.getElementById('tf-resource'); if(!sel) return;
+  var r=TF_RES[currentTfCloud]; sel.innerHTML='';
+  Object.keys(r).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=r[k].label+'  ('+k+')';sel.appendChild(o);});
+}
+function switchTfCloud(c,b){currentTfCloud=c;b.parentElement.querySelectorAll('.ctab').forEach(function(x){x.className='ctab';});b.classList.add('active-'+c);fillTfResources();var o=document.getElementById('output-tfmodule');if(o)o.classList.remove('visible');}
+function scaffoldTf(){
+  var cloud=currentTfCloud, res=document.getElementById('tf-resource').value;
+  var name=(document.getElementById('tf-name').value||'module').trim().replace(/[^a-zA-Z0-9_-]/g,'-');
+  var d=TF_RES[cloud][res]; if(!d){fillTfResources();res=document.getElementById('tf-resource').value;d=TF_RES[cloud][res];}
+  var pv=TF_PROV[cloud];
+  var main='# modules/'+name+'/main.tf\nterraform {\n  required_providers {\n    '+pv.p+' = {\n      source  = "hashicorp/'+pv.p+'"\n      version = "'+pv.v+'"\n    }\n  }\n}\n\nresource "'+res+'" "this" {\n'+d.body+'\n}';
+  var vars='# modules/'+name+'/variables.tf\n'+d.vars.map(function(v){return TF_VAR[v];}).join('\n\n');
+  var outs='# modules/'+name+'/outputs.tf\n'+d.out.map(function(o){return 'output "'+o+'" {\n  value = '+res+'.this.'+o+'\n}';}).join('\n\n');
+  show('output-tfmodule',main+'\n\n'+vars+'\n\n'+outs);
+}
+fillTfResources();
+
+/* ====== ACCURATE TAB COUNTS ====== */
+document.querySelectorAll('.nav-tab').forEach(function(t){
+  var ct=t.querySelector('.ct'); if(!ct) return;
+  var sec=document.getElementById('tab-'+t.dataset.tab); if(sec) ct.textContent=sec.querySelectorAll('.tool-card').length;
+});
 </script>
 </body>
 </html>
