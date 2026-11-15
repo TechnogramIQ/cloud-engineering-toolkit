@@ -510,6 +510,12 @@ button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{backgro
   .ft-links{gap:10px 14px}
 }
 @media (max-width:420px){.goal-grid{grid-template-columns:1fr}}
+
+/* de-duplication */
+.panel-title{display:none}
+main.searching .section{display:block}
+main.searching #tab-start,main.searching #tab-featured,main.searching .section.empty,main.searching .group.empty{display:none}
+main.searching .use-when{display:none}
 </style>
 </head>
 <body>
@@ -530,7 +536,6 @@ button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{backgro
   </div>
   <div class="hero-cta">
     <a class="hbtn primary" href="#tools">Browse the tools</a>
-    <a class="hbtn ghost" href="#tools" data-goto="start">New to cloud? Start here</a>
   </div>
 
   <div class="steps">
@@ -559,8 +564,7 @@ button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{backgro
     <input id="search" type="text" placeholder="Search tools..." autocomplete="off" spellcheck="false"/>
   </div>
   <ul class="nav-tabs" id="nav-tabs">
-    <li class="nav-tab" data-tab="start">Start here</li>
-    <li class="nav-tab active" data-tab="featured">Featured</li>
+    <li class="nav-tab active" data-tab="start">Start here</li>
     <li class="nav-tab" data-tab="multicloud">Multi-Cloud <span class="ct">8</span></li>
     <li class="nav-tab" data-tab="networking">Networking <span class="ct">5</span></li>
     <li class="nav-tab" data-tab="iac">IaC <span class="ct">6</span></li>
@@ -568,12 +572,11 @@ button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{backgro
     <li class="nav-tab" data-tab="scripting">Scripting <span class="ct">4</span></li>
     <li class="nav-tab" data-tab="cost">Cost <span class="ct">3</span></li>
     <li class="nav-tab" data-tab="ref">Quick reference</li>
-    <li class="nav-tab" data-tab="about">About</li>
   </ul>
 </div>
 <main>
 <!-- FEATURED -->
-<section class="section active" id="tab-featured">
+<section class="section" id="tab-featured" hidden>
   <div class="sec-head">
     <div class="sec-title"><span class="sec-vol">Index</span>Featured Tools</div>
     <p class="sec-desc">The most-used tools from every category. Click any card to open it right here.</p>
@@ -1420,7 +1423,7 @@ DevOps:900</textarea>
 </section>
 
 <!-- ABOUT -->
-<section class="section" id="tab-start">
+<section class="section active" id="tab-start">
   <div class="sec-head">
     <div class="sec-title">Start here</div>
     <p class="sec-desc">New to cloud? See how Azure, AWS and Google Cloud compare. They offer the same building blocks under different names.</p>
@@ -1457,37 +1460,8 @@ DevOps:900</textarea>
     <div class="cx-row"><div class="cx-concept"><span class="cx-ico">📈</span><div><b>Monitoring & logs</b><small>See metrics, logs and alerts.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Azure Monitor</span><span class="cx-name aws"><em>AWS</em>CloudWatch</span><span class="cx-name gcp"><em>Google</em>Cloud Monitoring</span></div></div>
     <div class="cx-row"><div class="cx-concept"><span class="cx-ico">💷</span><div><b>Cost tracking</b><small>See where the money goes.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Cost Management</span><span class="cx-name aws"><em>AWS</em>Cost Explorer</span><span class="cx-name gcp"><em>Google</em>Cloud Billing reports</span></div></div>
   </div>
-  <div class="note-box">💡 <b>Ready to try?</b> Open any category tab above, or use the “What do you want to do?” buttons at the top of the page.</div>
 </section>
-<section class="section" id="tab-about">
-  <div class="sec-head">
-    <div class="sec-title">About this toolkit</div>
-    <p class="sec-desc">What it covers, who it's for, and how your data is handled.</p>
-  </div>
-  <div class="about-grid">
-    <div class="about-block">
-      <h3>What it covers</h3>
-      <ul class="skill-list">
-        <li>Matching services, permissions and commands across Azure, AWS and Google Cloud.</li>
-        <li>Resource naming conventions for all three clouds.</li>
-        <li>IP range maths, clash detection and network planning.</li>
-        <li>Terraform and Bicep templates, remote state and CI/CD pipelines.</li>
-        <li>Kubernetes manifests, Helm charts and AKS / EKS / GKE sizing.</li>
-        <li>Bash, PowerShell and Python automation scripts.</li>
-        <li>Reserved pricing, budget alerts and cost reports.</li>
-      </ul>
-    </div>
-    <div class="about-block">
-      <h3>Who it's for</h3>
-      <ul class="skill-list">
-        <li>Beginners learning how the cloud fits together.</li>
-        <li>Students preparing for Azure, AWS or Google certifications.</li>
-        <li>Cloud, platform and DevOps engineers who want quick, correct answers.</li>
-      </ul>
-      <div class="note-box">🔒 <b>Your privacy:</b> every tool runs in your browser. Nothing you type is sent anywhere or stored, and there's no account to create.<br>Built by a cloud engineer. <a href="https://janeologhadien.github.io/">See more projects →</a></div>
-    </div>
-  </div>
-</section>
+
 
 </main>
 <footer>
@@ -1499,7 +1473,6 @@ DevOps:900</textarea>
     <a href="https://kubernetes.io/docs/" target="_blank" rel="noopener">Kubernetes docs</a>
     <a href="https://janeologhadien.github.io/">Portfolio</a>
   </div>
-  <div class="ft-note">Free to use · No sign-up · Everything runs in your browser</div>
 </footer>
 </div>
 <div id="toast"></div>
@@ -2588,6 +2561,19 @@ function addCloudToggles(){
 }
 addCloudToggles();
 document.addEventListener('click',function(){setTimeout(addCloudToggles,50);});
+
+/* ====== SEARCH ACROSS ALL TABS ====== */
+(function(){
+  var inp=document.getElementById('search'), m=document.querySelector('main');
+  inp.addEventListener('input',function(){
+    var q=inp.value.trim();
+    m.classList.toggle('searching',!!q);
+    document.querySelectorAll('main .section, main .group').forEach(function(el){
+      var any=el.querySelector('.tool-card:not(.hidden)');
+      el.classList.toggle('empty',!!q && !any);
+    });
+  });
+})();
 </script>
 </body>
 </html>
