@@ -602,6 +602,34 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 .cc-foot a{color:var(--sky);font-weight:700}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.findings{max-height:none}}
 @media (max-width:700px){#template-input{min-height:240px;font-size:12.5px!important}.shortcut-hint{display:none}.sev-summary{grid-template-columns:repeat(2,1fr)}.input-panel,.results-panel{padding:12px}}
+
+/* ===== Sidebar navigation ===== */
+.toolbar,.search-wrap{display:none!important}
+.workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;align-items:start;margin-top:40px;scroll-margin-top:12px}
+.sidebar{position:sticky;top:16px;background:var(--metal);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:16px;padding:12px}
+.sidebar .nav-tabs{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;flex-wrap:nowrap;overflow:visible}
+.sidebar .nav-head{list-style:none;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);padding:14px 10px 4px}
+.sidebar .nav-tab{display:flex;align-items:center;gap:10px;width:100%;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:650;color:var(--ink2);background:transparent;border:1px solid transparent;box-shadow:none;white-space:nowrap}
+.sidebar .nav-tab::before{content:none}
+.sidebar .nav-tab:hover{background:#fff;border-color:var(--border2)}
+.sidebar .nav-tab.active{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 10px rgba(15,23,42,.10)}
+.sidebar .nav-tab .ni{width:22px;text-align:center;font-size:16px}
+.sidebar .nav-tab .ct{margin-left:auto;font-size:12px;background:rgba(15,23,42,.08);border-radius:999px;padding:1px 8px}
+.workspace main{padding:0 0 60px;min-width:0}
+.workspace>*{min-width:0}
+.sidebar .nav-tabs{min-width:0;max-width:100%}
+.workspace .sec-head{margin-top:2px}
+@media (max-width:900px){
+  .workspace{grid-template-columns:1fr;gap:16px;margin-top:26px}
+  .sidebar{position:sticky;top:0;z-index:30;border-radius:0;margin:0 -14px;padding:8px 14px;border-left:0;border-right:0;background:rgba(243,245,248,.96);backdrop-filter:blur(8px)}
+  .sidebar .nav-tabs{flex-direction:row;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin:0;padding:0}
+  .sidebar .nav-tabs::-webkit-scrollbar{display:none}
+  .sidebar .nav-head{flex:none;padding:0 2px 0 8px;font-size:11px}
+  .sidebar .nav-head:first-of-type{padding-left:4px}
+  .sidebar .nav-tab{flex:none;width:auto;padding:8px 12px;font-size:14px;background:#fff;border:1px solid var(--border2);border-radius:999px}
+  .sidebar .nav-tab .ni{width:auto;font-size:15px}
+  .sidebar .nav-tab .ct{margin-left:2px}
+}
 </style>
 </head>
 <body>
@@ -625,7 +653,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   </div>
 
   <div class="steps">
-    <div class="step"><span class="n">1</span><div><h3>Choose a tool</h3><p>Pick a goal below, open a category, or search by name.</p></div></div>
+    <div class="step"><span class="n">1</span><div><h3>Choose a tool</h3><p>Pick a goal below, or open a category from the Tools menu.</p></div></div>
     <div class="step"><span class="n">2</span><div><h3>Fill in the boxes</h3><p>Enter a few details, such as an IP range, a region or a project name.</p></div></div>
     <div class="step"><span class="n">3</span><div><h3>Copy the result</h3><p>Get working code, commands or answers to paste into your project.</p></div></div>
   </div>
@@ -644,22 +672,21 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   </div>
 </header>
 
-<div class="toolbar" id="tools">
-  <div class="search-wrap">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    <input id="search" type="text" placeholder="Search tools..." autocomplete="off" spellcheck="false"/>
-  </div>
+<div class="workspace" id="tools">
+<nav class="sidebar" aria-label="Toolkit navigation">
   <ul class="nav-tabs" id="nav-tabs">
-    <li class="nav-tab active" data-tab="start">Start here</li>
-    <li class="nav-tab" data-tab="security">Security check</li>
-    <li class="nav-tab" data-tab="multicloud">Multi-Cloud <span class="ct">8</span></li>
-    <li class="nav-tab" data-tab="networking">Networking <span class="ct">5</span></li>
-    <li class="nav-tab" data-tab="iac">IaC <span class="ct">6</span></li>
-    <li class="nav-tab" data-tab="k8s">Kubernetes <span class="ct">4</span></li>
-    <li class="nav-tab" data-tab="cost">Cost <span class="ct">3</span></li>
-    <li class="nav-tab" data-tab="ref">Quick reference</li>
+    <li class="nav-tab active" data-tab="start"><span class="ni">🧭</span>Start here</li>
+    <li class="nav-head">Tools</li>
+    <li class="nav-tab" data-tab="security"><span class="ni">🔒</span>Security check</li>
+    <li class="nav-tab" data-tab="multicloud"><span class="ni">🔁</span>Multi-Cloud <span class="ct">5</span></li>
+    <li class="nav-tab" data-tab="networking"><span class="ni">🌐</span>Networking <span class="ct">6</span></li>
+    <li class="nav-tab" data-tab="iac"><span class="ni">🧱</span>IaC <span class="ct">5</span></li>
+    <li class="nav-tab" data-tab="k8s"><span class="ni">📦</span>Kubernetes <span class="ct">3</span></li>
+    <li class="nav-tab" data-tab="cost"><span class="ni">💷</span>Cost <span class="ct">3</span></li>
+    <li class="nav-head">Reference</li>
+    <li class="nav-tab" data-tab="ref"><span class="ni">📚</span>Quick reference</li>
   </ul>
-</div>
+</nav>
 <main>
 <!-- FEATURED -->
 <section class="section" id="tab-featured" hidden>
@@ -1498,6 +1525,7 @@ DevOps:900</textarea>
 
 
 </main>
+</div>
 <footer>
   <div class="ft-links">
     <a href="https://learn.microsoft.com/azure/" target="_blank" rel="noopener">Azure docs</a>
@@ -1546,7 +1574,7 @@ document.getElementById('nav-tabs').addEventListener('click',function(e){
 });
 
 /* ====== SEARCH ====== */
-document.getElementById('search').addEventListener('input',function(e){
+(document.getElementById('search')||{addEventListener:function(){}}).addEventListener('input',function(e){
   var q=e.target.value.toLowerCase().trim();
   document.querySelectorAll('.tool-card').forEach(function(c){
     if(!q){c.classList.remove('hidden');return;}
@@ -2586,7 +2614,7 @@ document.addEventListener('click',function(){setTimeout(addCloudToggles,50);});
 
 /* ====== SEARCH ACROSS ALL TABS ====== */
 (function(){
-  var inp=document.getElementById('search'), m=document.querySelector('main');
+  var inp=document.getElementById('search'), m=document.querySelector('main'); if(!inp) return;
   inp.addEventListener('input',function(){
     var q=inp.value.trim();
     m.classList.toggle('searching',!!q);
@@ -3608,6 +3636,15 @@ function initCC() {
 
 initCC();
 
+
+/* ====== SCROLL TO CONTENT WHEN SWITCHING CATEGORY ====== */
+document.getElementById('nav-tabs').addEventListener('click',function(e){
+  var tb=e.target.closest('.nav-tab'); if(!tb) return;
+  if(window.innerWidth<=900){var ul=tb.parentElement; ul.scrollTo({left:tb.offsetLeft-ul.offsetLeft-40,behavior:'smooth'});}
+  var w=document.getElementById('tools'), side=document.querySelector('.sidebar');
+  var top=w.getBoundingClientRect().top;
+  if(top<0){ var off=window.innerWidth<=900?side.offsetHeight:0; window.scrollTo({top:window.scrollY+document.querySelector('.workspace main').getBoundingClientRect().top-off-8,behavior:'smooth'}); }
+});
 </script>
 </body>
 </html>
