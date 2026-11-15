@@ -2,7 +2,7 @@
 
 A free, browser-based multi-cloud reference and compliance tool built for cloud engineers, students, and infrastructure teams. No account. No install. No data sent anywhere.
 
-[![Live Tool](https://img.shields.io/badge/Live%20Tool-cloud--toolkit-38BDF8)](https://headspace222.github.io/cloud-engineering-toolkit/)
+[![Live Tool](https://img.shields.io/badge/Live%20Tool-cloud--toolkit-38BDF8)](https://janeologhadien.github.io/cloud-engineering-toolkit/)
 [![License](https://img.shields.io/badge/license-MIT-34D399)](LICENSE)
 
 ---
@@ -125,7 +125,7 @@ This is the web companion to the [CloudCheck VS Code extension](https://marketpl
 
 Open `cloud-toolkit.html` in any browser. No server, no build step, no account.
 
-Visit the live version: [headspace222.github.io/cloud-engineering-toolkit](https://headspace222.github.io/cloud-engineering-toolkit/)
+Visit the live version: [janeologhadien.github.io/cloud-engineering-toolkit](https://janeologhadien.github.io/cloud-engineering-toolkit/)
 
 Use the **Toolkit / Compliance Checker** toggle at the top to switch between modes.
 
@@ -134,13 +134,13 @@ Use the **Toolkit / Compliance Checker** toggle at the top to switch between mod
 ## Related
 
 - [CloudCheck VS Code Extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) - inline compliance linting in VS Code
-- [CloudCheck GitHub](https://github.com/headspace222/cloudcheck) - extension source and rule documentation
+- [CloudCheck GitHub](https://github.com/janeologhadien/cloudcheck) - extension source and rule documentation
 
 ---
 
 ## About
 
-Built by (https://github.com/headspace222)
+Built by (https://github.com/janeologhadien)
 ---
 
-*Found this useful? A [star on the repo](https://github.com/headspace222/cloud-engineering-toolkit) helps other engineers find it.*
+*Found this useful? A [star on the repo](https://github.com/janeologhadien/cloud-engineering-toolkit) helps other engineers find it.*
