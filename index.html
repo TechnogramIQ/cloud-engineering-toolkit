@@ -236,10 +236,69 @@ footer{border-top:3px double #2E3A50;padding:24px 0 16px;display:grid;grid-templ
 @media(max-width:900px){.mast-body{grid-template-columns:1fr;text-align:center;}.cloud-pills{justify-content:center;}.mast-right{text-align:left;}.about-grid{grid-template-columns:1fr;}footer{grid-template-columns:1fr;}.ft-right{text-align:left;}}
 @media(max-width:580px){.field-row,.field-row3{grid-template-columns:1fr;}.tools-grid{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;}}
+/* ===== Portfolio theme (matches janeologhadien.github.io) ===== */
+:root{
+  --bg:#070b14; --bg2:#0e1729; --bg3:#0b1220;
+  --ink:#e8eefc; --ink2:#d3dcef; --ink3:#b3c1dc; --ink4:#93a4c4;
+  --sky:#22d3ee; --sky2:#67e8f9; --sky3:rgba(34,211,238,.10);
+  --border:#2a3d63; --border2:#1e2d4a;
+  --green:#4ade80; --green-bg:rgba(74,222,128,.10);
+  --serif:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
+}
+body{background-color:var(--bg);
+  background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);
+  background-size:44px 44px;font-size:16px}
+body::before{background:radial-gradient(circle at 85% 0%,rgba(34,211,238,.16),rgba(167,139,250,.08) 30%,transparent 55%)}
+::selection{background:var(--sky);color:#000}
+.portfolio-bar{position:relative;z-index:2;font-family:var(--mono);font-size:13px;padding:10px 0;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.portfolio-bar a{color:var(--ink);text-decoration:none;font-weight:600}
+.portfolio-bar a:hover{color:var(--sky)}
+.portfolio-bar span{color:var(--green)}
+.masthead{border-bottom:1px solid var(--border2)}
+.mast-tag{font-size:12px;color:var(--green);border-color:var(--border2)}
+.mast-tag::before{content:"$ ";color:var(--sky)}
+.mast-left,.mast-right{font-size:13px;color:var(--ink3)}
+.mast-center h1{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(90deg,#fff 0%,#c7f9ff 45%,var(--sky) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mast-center h1 em{font-style:normal;color:inherit}
+.mast-sub{font-size:13px;color:var(--green)}
+.mast-sub::after{content:"▋";margin-left:6px;animation:tkblink 1.1s steps(1) infinite}
+@keyframes tkblink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mast-sub::after{animation:none}}
+.stamp{background:var(--bg2);box-shadow:0 0 24px rgba(34,211,238,.35),inset 0 0 0 4px var(--bg2),inset 0 0 0 6px var(--sky)}
+.stamp-lbl{font-size:9px}
+.cloud-pill{font-size:11px}
+#search{font-size:14px;border-radius:8px;background:var(--bg2)}
+.nav-tab{font-size:12.5px;color:var(--ink3);border-radius:8px;background:var(--bg2);padding:7px 13px}
+.nav-tab::before{content:"./";opacity:.7}
+.nav-tab .ct{font-size:11px}
+.sec-title{font-family:var(--sans);font-weight:800;font-size:1.6rem;letter-spacing:-.02em}
+.sec-title::before{content:"// ";font-family:var(--mono);color:var(--green);font-weight:700;font-size:1rem}
+.sec-vol{font-size:12px}
+.sec-desc{font-size:15px;color:var(--ink3)}
+.group-label{font-size:12.5px;color:var(--ink2)}
+.group-label::before{content:"$ ls";color:var(--sky);font-weight:700;text-transform:none;letter-spacing:0}
+.tool-card{background:linear-gradient(180deg,#111d33,var(--bg2));border-color:var(--border2);border-radius:12px;padding:18px 20px}
+.tool-card:hover{box-shadow:0 0 0 1px var(--sky),0 12px 30px rgba(34,211,238,.18)}
+.tool-card::before{font-size:11px;color:var(--sky)}
+.tool-icon{border-radius:8px;background:var(--bg3)}
+.tool-name{font-size:15px}
+.tool-desc{font-size:14px;color:var(--ink2)}
+.tag{font-size:10.5px;border-radius:5px;padding:1px 6px}
+.tool-panel{border-radius:0 0 12px 12px;background:var(--bg3)}
+.panel-title{font-size:12px}
+.panel-close{font-size:15px;border-radius:6px}
+.ctab{font-size:12px;border-radius:6px}
+input,select,textarea{font-size:14px!important}
+label{font-size:13px!important;color:var(--ink2)!important}
 </style>
 </head>
 <body>
 <div class="page">
+<div class="portfolio-bar"><a href="https://janeologhadien.github.io/"><span>←</span> ~/portfolio</a><a href="https://janeologhadien.github.io/#projects">./projects</a></div>
+
 <header class="masthead">
   <div class="mast-tag">Cloud Engineering Toolkit &nbsp;·&nbsp; Azure · AWS · GCP · IaC · Kubernetes · Scripting &nbsp;·&nbsp; Free &amp; In-Browser</div>
   <div class="mast-body">
