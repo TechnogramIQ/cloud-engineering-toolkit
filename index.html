@@ -382,6 +382,49 @@ footer{display:block;border-top:1px solid var(--border);padding:26px 0 30px;text
 .ft-note{margin-top:10px;font-size:14px;color:var(--ink4)}
 #toast{background:#0f172a;color:#fff;font-family:var(--sans);font-size:14px;border-radius:10px}
 @media(max-width:800px){.steps,.clouds{grid-template-columns:1fr}}
+
+/* cloud comparison infographic */
+button.cloud{font:inherit;text-align:left;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}
+button.cloud:hover{transform:translateY(-2px)}
+button.cloud .pick{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid currentColor}
+button.cloud.az .pick{color:var(--az)} button.cloud.aws .pick{color:var(--aws)} button.cloud.gcp .pick{color:var(--gcp)}
+button.cloud.on{border-width:2px;transform:translateY(-2px)}
+button.cloud.az.on{border-color:var(--az);box-shadow:0 10px 26px rgba(3,105,161,.18)} button.cloud.aws.on{border-color:var(--aws);box-shadow:0 10px 26px rgba(194,65,12,.18)} button.cloud.gcp.on{border-color:var(--gcp);box-shadow:0 10px 26px rgba(26,86,219,.18)}
+button.cloud.on .pick{color:#fff!important;border-color:transparent}
+button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{background:var(--aws)} button.cloud.gcp.on .pick{background:var(--gcp)}
+.cx{background:var(--metal);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:18px;padding:22px 22px 14px;margin:-10px 0 30px}
+.cx-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.cx-head h3{margin:0 0 4px;font-size:20px;color:var(--ink)}
+.cx-head p{margin:0;color:var(--ink3);font-size:15px;max-width:640px}
+.cx-all{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer}
+.cx[data-show="all"] .cx-all{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;border-color:transparent}
+.cx-legend{display:grid;grid-template-columns:minmax(220px,1.1fr) repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.cx-legend::before{content:"Concept";color:var(--ink4)}
+.cx-legend .az{color:var(--az)} .cx-legend .aws{color:var(--aws)} .cx-legend .gcp{color:var(--gcp)}
+.cx-group{margin:16px 0 8px;font-size:13px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:10px}
+.cx-group::after{content:"";flex:1;height:1px;background:var(--border)}
+.cx-row{display:grid;grid-template-columns:minmax(220px,1.1fr) 3fr;gap:10px;align-items:stretch;margin-bottom:8px}
+.cx-concept{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--border2);border-radius:12px;padding:10px 12px;position:relative}
+.cx-concept::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:var(--ink3);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:1}
+.cx-ico{flex:none;width:36px;height:36px;border-radius:10px;background:var(--metal);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.cx-concept b{display:block;color:var(--ink);font-size:15px}
+.cx-concept small{display:block;color:var(--ink4);font-size:13px;line-height:1.4}
+.cx-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cx-name{display:flex;flex-direction:column;justify-content:center;border-radius:12px;padding:10px 12px;font-weight:750;font-size:15px;border:1px solid;transition:opacity .2s,transform .2s,box-shadow .2s}
+.cx-name em{font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.85;display:none}
+.cx-name.az{color:var(--az);background:rgba(3,105,161,.07);border-color:rgba(3,105,161,.3)}
+.cx-name.aws{color:var(--aws);background:rgba(194,65,12,.07);border-color:rgba(194,65,12,.3)}
+.cx-name.gcp{color:var(--gcp);background:rgba(26,86,219,.07);border-color:rgba(26,86,219,.3)}
+.cx[data-show="az"] .cx-name:not(.az),.cx[data-show="aws"] .cx-name:not(.aws),.cx[data-show="gcp"] .cx-name:not(.gcp){opacity:.45}
+.cx[data-show="az"] .cx-name.az,.cx[data-show="aws"] .cx-name.aws,.cx[data-show="gcp"] .cx-name.gcp{transform:scale(1.03);box-shadow:0 6px 16px rgba(15,23,42,.12);color:#fff}
+.cx[data-show="az"] .cx-name.az{background:var(--az)} .cx[data-show="aws"] .cx-name.aws{background:var(--aws)} .cx[data-show="gcp"] .cx-name.gcp{background:var(--gcp)}
+@media(max-width:800px){
+  .cx-legend{display:none}
+  .cx-row{grid-template-columns:1fr}
+  .cx-concept::after{display:none}
+  .cx-names{grid-template-columns:1fr}
+  .cx-name em{display:block}
+}
 </style>
 </head>
 <body>
@@ -1298,10 +1341,36 @@ DevOps:900</textarea>
     <p class="sec-desc">New to cloud? This two-minute guide explains the words you'll see in the tools and suggests an order to try them in.</p>
   </div>
   <div class="subhead">The three big clouds</div>
-  <div class="clouds">
-    <div class="cloud az"><h4>Microsoft Azure</h4><p>Popular with organisations that already use Microsoft 365 and Windows Server.</p></div>
-    <div class="cloud aws"><h4>Amazon Web Services (AWS)</h4><p>The largest provider, with the widest range of services.</p></div>
-    <div class="cloud gcp"><h4>Google Cloud (GCP)</h4><p>Known for data, analytics and Kubernetes.</p></div>
+  <div class="clouds" id="cloud-picker">
+    <button class="cloud az" data-cloud="az"><h4>Microsoft Azure</h4><p>Popular with organisations that already use Microsoft 365 and Windows Server.</p><span class="pick">Show Azure names</span></button>
+    <button class="cloud aws" data-cloud="aws"><h4>Amazon Web Services (AWS)</h4><p>The largest provider, with the widest range of services.</p><span class="pick">Show AWS names</span></button>
+    <button class="cloud gcp" data-cloud="gcp"><h4>Google Cloud (GCP)</h4><p>Known for data, analytics and Kubernetes.</p><span class="pick">Show Google names</span></button>
+  </div>
+  <div class="cx" id="cx" data-show="all">
+    <div class="cx-head">
+      <div><h3>Same idea, different name</h3><p>All three clouds offer the same building blocks. They just name them differently. Pick a cloud above to highlight its names, or compare all three side by side.</p></div>
+      <button class="cx-all" data-cloud="all">Compare all three</button>
+    </div>
+    <div class="cx-legend"><span class="az">Azure</span><span class="aws">AWS</span><span class="gcp">Google Cloud</span></div>
+    <div class="cx-group">Compute</div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🖥️</span><div><b>Virtual machine</b><small>A computer you rent in the cloud.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Virtual Machines</span><span class="cx-name aws"><em>AWS</em>Amazon EC2</span><span class="cx-name gcp"><em>Google</em>Compute Engine</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">⚡</span><div><b>Serverless functions</b><small>Run small bits of code without managing a server.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Azure Functions</span><span class="cx-name aws"><em>AWS</em>AWS Lambda</span><span class="cx-name gcp"><em>Google</em>Cloud Run functions</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">📦</span><div><b>Managed Kubernetes</b><small>Run and scale containers for you.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>AKS</span><span class="cx-name aws"><em>AWS</em>Amazon EKS</span><span class="cx-name gcp"><em>Google</em>GKE</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🗂️</span><div><b>Container registry</b><small>Store your container images.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Container Registry</span><span class="cx-name aws"><em>AWS</em>Amazon ECR</span><span class="cx-name gcp"><em>Google</em>Artifact Registry</span></div></div>
+    <div class="cx-group">Storage & databases</div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🪣</span><div><b>File / object storage</b><small>Store files of any size, from photos to backups.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Blob Storage</span><span class="cx-name aws"><em>AWS</em>Amazon S3</span><span class="cx-name gcp"><em>Google</em>Cloud Storage</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🗄️</span><div><b>SQL database</b><small>A managed relational database.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Azure SQL Database</span><span class="cx-name aws"><em>AWS</em>Amazon RDS</span><span class="cx-name gcp"><em>Google</em>Cloud SQL</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🧩</span><div><b>NoSQL database</b><small>Fast, flexible database for app data.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Cosmos DB</span><span class="cx-name aws"><em>AWS</em>DynamoDB</span><span class="cx-name gcp"><em>Google</em>Firestore</span></div></div>
+    <div class="cx-group">Networking</div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🌐</span><div><b>Private network</b><small>Your own isolated network in the cloud.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Virtual Network (VNet)</span><span class="cx-name aws"><em>AWS</em>Amazon VPC</span><span class="cx-name gcp"><em>Google</em>VPC</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🛡️</span><div><b>Firewall rules</b><small>Allow or block traffic to your resources.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Network Security Group</span><span class="cx-name aws"><em>AWS</em>Security Group</span><span class="cx-name gcp"><em>Google</em>VPC firewall rules</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">⚖️</span><div><b>Load balancer</b><small>Spread traffic across several servers.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Load Balancer</span><span class="cx-name aws"><em>AWS</em>Elastic Load Balancing</span><span class="cx-name gcp"><em>Google</em>Cloud Load Balancing</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🧭</span><div><b>DNS</b><small>Turn names like example.com into IP addresses.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Azure DNS</span><span class="cx-name aws"><em>AWS</em>Route 53</span><span class="cx-name gcp"><em>Google</em>Cloud DNS</span></div></div>
+    <div class="cx-group">Security & operations</div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🔑</span><div><b>Identity & access</b><small>Control who can do what.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Microsoft Entra ID</span><span class="cx-name aws"><em>AWS</em>AWS IAM</span><span class="cx-name gcp"><em>Google</em>Cloud IAM</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">🔐</span><div><b>Secrets storage</b><small>Keep passwords and keys safe.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Key Vault</span><span class="cx-name aws"><em>AWS</em>Secrets Manager</span><span class="cx-name gcp"><em>Google</em>Secret Manager</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">📈</span><div><b>Monitoring & logs</b><small>See metrics, logs and alerts.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Azure Monitor</span><span class="cx-name aws"><em>AWS</em>CloudWatch</span><span class="cx-name gcp"><em>Google</em>Cloud Monitoring</span></div></div>
+    <div class="cx-row"><div class="cx-concept"><span class="cx-ico">💷</span><div><b>Cost tracking</b><small>See where the money goes.</small></div></div><div class="cx-names"><span class="cx-name az"><em>Azure</em>Cost Management</span><span class="cx-name aws"><em>AWS</em>Cost Explorer</span><span class="cx-name gcp"><em>Google</em>Cloud Billing reports</span></div></div>
   </div>
   <div class="subhead">Cloud jargon in plain English</div>
   <div class="start-grid">
@@ -2424,6 +2493,20 @@ document.querySelectorAll('[data-goto]').forEach(function(el){
     document.getElementById('tools').scrollIntoView({behavior:'smooth'});
   });
 });
+
+/* ====== CLOUD COMPARISON ====== */
+(function(){
+  var cx=document.getElementById('cx'); if(!cx) return;
+  var btns=document.querySelectorAll('#cloud-picker .cloud, .cx-all');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.dataset.cloud;
+      if(c!=='all' && cx.dataset.show===c) c='all';
+      cx.dataset.show=c;
+      document.querySelectorAll('#cloud-picker .cloud').forEach(function(x){x.classList.toggle('on',x.dataset.cloud===c);});
+    });
+  });
+})();
 </script>
 </body>
 </html>
