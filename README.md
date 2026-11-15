@@ -1,146 +1,134 @@
 # Cloud Engineering Toolkit
 
-A free, browser-based multi-cloud reference and compliance tool built for cloud engineers, students, and infrastructure teams. No account. No install. No data sent anywhere.
+One toolkit for Microsoft Azure, AWS and Google Cloud. Check templates for security issues, translate services between clouds, plan networks without the maths and generate ready-to-use code in seconds.
 
-[![Live Tool](https://img.shields.io/badge/Live%20Tool-cloud--toolkit-38BDF8)](https://janeologhadien.github.io/cloud-engineering-toolkit/)
-[![License](https://img.shields.io/badge/license-MIT-34D399)](LICENSE)
+Free, open source and private by design: every tool runs in your browser, nothing you type is uploaded, and there is no sign-up.
 
----
+[![Try it live](https://img.shields.io/badge/Try%20it%20live-Cloud%20Engineering%20Toolkit-2563EB)](https://janeologhadien.github.io/cloud-engineering-toolkit/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-15803D)](LICENSE)
 
-## What is it?
-
-Two professional tools in a single HTML file. Open it in any browser and start working immediately.
+**Live site:** [janeologhadien.github.io/cloud-engineering-toolkit](https://janeologhadien.github.io/cloud-engineering-toolkit/)
 
 ---
 
-## Toolkit - 27 Tools
+## Who it is for
 
-The toolkit covers the full breadth of day-to-day cloud engineering work across Azure, AWS, and GCP. Every tool runs entirely in the browser with no external calls.
+- **Beginners and students** learning how the cloud fits together, or preparing for Azure, AWS or Google Cloud certifications.
+- **Cloud, platform and DevOps engineers** who want quick, correct answers without searching three sets of documentation.
+- **Teams in regulated industries** who cannot paste internal network details or templates into online tools that send data to a server.
+
+## What problems it solves
+
+- **Every cloud names the same thing differently.** A virtual machine is Virtual Machines on Azure, EC2 on AWS and Compute Engine on Google Cloud. The comparison tools show all three side by side.
+- **Network maths is easy to get wrong.** Overlapping IP ranges and badly sized subnets cause outages that are painful to fix later. The networking tools do the calculations for you.
+- **Insecure templates reach production.** The security check catches public storage, open ports, missing encryption and weak access rules before you deploy.
+- **Starting from a blank file is slow.** The generators give you correct, consistent starting points for Terraform, Bicep, Kubernetes and CI/CD.
+
+---
+
+## What is inside
+
+The site opens on **Start here**, which shows how Azure, AWS and Google Cloud offer the same building blocks under different names. From there, pick a goal or open a category.
+
+### Security check (44 rules)
+
+Paste, upload or drag in a **Bicep, Terraform or ARM** template and get an instant report scored out of 100. Every issue explains why it matters and shows the exact fix. Results can be filtered by severity (Critical, High, Medium and Low), copied as a summary or downloaded as JSON.
+
+| Category | Rules | What it looks for |
+|---|---|---|
+| Naming | 4 | Cloud Adoption Framework (CAF) prefixes for storage, Key Vault, NSGs and resource groups |
+| Tags | 4 | Environment, Owner, CostCentre and ManagedBy tags |
+| Storage security | 4 | Public blob access, HTTPS only, minimum TLS version, network rules |
+| Key Vault | 4 | Soft delete, purge protection, RBAC mode, network restriction |
+| Networking | 4 | Wildcard rules, SSH or RDP open to the internet, public IPs |
+| IAM and RBAC | 3 | Owner role at broad scope, hardcoded credentials, managed identity |
+| Observability | 3 | Diagnostic settings, Log Analytics, log retention |
+| Encryption | 2 | Encryption at rest, database TLS |
+| Compute | 3 | Managed disks, monitoring extensions, VM right-sizing |
+| Kubernetes | 4 | AKS RBAC, network policy, autoscaling |
+| IaC quality | 4 | Hardcoded secrets, outdated API versions, outputs, parameter descriptions |
+| Terraform | 3 | Remote state, provider version pinning, required Terraform version |
+| Bicep | 2 | Target scope declared, module usage |
+
+Rules are mapped to the CIS Microsoft Azure Foundations Benchmark and Microsoft CAF naming guidance. The same rules power the [CloudCheck VS Code extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) and the [CloudCheck GitHub Action](https://github.com/janeologhadien/cloudcheck-action).
 
 ### Multi-Cloud (5 tools)
 
-Engineers switching between clouds or working in multi-cloud environments spend significant time translating concepts and services between providers. These tools eliminate that friction.
-
 | Tool | What it does |
 |---|---|
-| Cloud Service Mapper | Side-by-side mapping of equivalent services across Azure, AWS, and GCP. Filter by category: compute, storage, networking, databases, serverless, containers, and more. |
-| IAM Concepts | Compares identity and access concepts across all three clouds. Users, roles, policies, service accounts, managed identities — mapped and explained side by side. |
-| CLI Cheat Sheet | The most-used CLI commands for az, aws, and gcloud in one place. Covers auth, resource listing, deployment, and log querying. |
-| Cloud Resource Naming | Generates compliant resource names following Microsoft CAF conventions for Azure, AWS tagging standards, and GCP resource naming rules. Covers 30+ resource types. |
-| VM / Instance Type Advisor | Filters and compares VM sizes and instance types across Azure, AWS, and GCP by vCPU, RAM, and workload type. Helps you find the right size without hunting through provider documentation. |
+| Cloud Service Mapper | Equivalent services across Azure, AWS and Google Cloud, shown as a colour-coded comparison you can filter by category and highlight by cloud. |
+| IAM Concepts Across Clouds | Roles, policies, service accounts and permission models compared across all three clouds. |
+| CLI Command Cheat Sheet | Searchable `az`, `aws` and `gcloud` commands for the most common tasks, side by side. |
+| Cloud Resource Naming | Resource names that follow Azure CAF, AWS and Google Cloud naming conventions. |
+| VM / Instance Type Advisor *(estimate)* | Suggests VM sizes and instance types by vCPU and memory. |
 
 ### Networking (6 tools)
 
-Subnet planning, CIDR arithmetic, and firewall rules are a daily part of cloud infrastructure work. These tools handle the calculations so you can focus on the design.
-
 | Tool | What it does |
 |---|---|
-| CIDR Calculator | Enter any CIDR block and get the network address, broadcast address, usable IP range, subnet mask, wildcard mask, and total host count. |
-| Subnet Splitter | Split any CIDR block into equal subnets. Specify how many subnets you need and get the full breakdown instantly. |
-| CIDR Overlap Detector | Paste multiple CIDR blocks and detect overlaps. Essential when merging VNets, setting up VPN peering, or planning hub-and-spoke topologies. |
-| IP in Subnet Check | Verify whether a specific IP address falls within a given subnet. Useful when debugging routing rules and NSG policies. |
-| VPC / VNet Subnet Planner | Plan a full VNet or VPC address space. Allocate subnets for different tiers (web, app, data, management, gateway) and get the full subnet map. |
-| Firewall Rule Builder | Build NSG rules (Azure), Security Group rules (AWS), or Firewall rules (GCP) with a guided form. Outputs ready-to-use Bicep, Terraform, or CLI syntax. |
+| CIDR Calculator | Network address, broadcast, host range, subnet mask and usable addresses after cloud reservations. |
+| Subnet Splitter | Splits a network into equal subnets of any size. |
+| CIDR Overlap Detector | Finds overlapping ranges before you connect networks with peering, VPN or Transit Gateway. |
+| IP in Subnet Check | Confirms whether an IP address falls inside a range. |
+| VPC / VNet Subnet Planner | Lays out a full address plan using hub-spoke, AWS multi-tier or Google shared VPC patterns. |
+| Firewall Rule Builder | Builds Azure NSG, AWS Security Group or Google Cloud firewall rules and exports them as Bicep, Terraform or CLI. |
 
 ### Infrastructure as Code (5 tools)
 
-IaC scaffolding takes time to get right. These tools generate correct, opinionated starting points for the most common IaC patterns across all three clouds.
+| Tool | What it does |
+|---|---|
+| Terraform Module Scaffold | A complete module (`main.tf`, `variables.tf`, `outputs.tf`) for common Azure, AWS and Google Cloud resources. |
+| Terraform Remote Backend | Remote state configuration for Azure Blob Storage, AWS S3 or Google Cloud Storage, with locking. |
+| CI/CD Pipeline Generator | GitHub Actions or Azure Pipelines YAML for Terraform or Bicep, using OIDC so no secrets are stored. |
+| Bicep Module Scaffold | Bicep modules with secure defaults for Storage, Key Vault, VNet and AKS. |
+| Bicep Parameters File | A `.bicepparam` or `parameters.json` file for any environment. |
+
+### Kubernetes (3 tools)
 
 | Tool | What it does |
 |---|---|
-| Terraform Module Scaffold | Generates a complete Terraform module structure: main.tf, variables.tf, outputs.tf, and versions.tf. Choose Azure, AWS, or GCP and get provider-specific resource stubs. |
-| Terraform Remote Backend | Generates the backend configuration block for Azure Blob Storage, AWS S3 with DynamoDB locking, or GCP Cloud Storage. Includes the init commands. |
-| CI/CD Pipeline Generator | Generates GitHub Actions workflows for Terraform or Bicep deployments using OIDC authentication. Covers plan-on-PR and apply-on-merge patterns. |
-| Bicep Module Scaffold | Generates a Bicep module with typed parameters, outputs, and metadata decorators following CAF conventions. |
-| Bicep Parameters File | Generates a .bicepparam file to match an existing Bicep module. Supports Key Vault secret references for secure parameter values. |
-
-### Kubernetes (4 tools)
-
-Working with AKS and Kubernetes manifests requires getting the structure right before you apply. These tools scaffold and reference the most common patterns.
-
-| Tool | What it does |
-|---|---|
-| K8s Manifest Generator | Generates Deployment, Service, ConfigMap, and HPA manifests. Set replicas, resource requests and limits, liveness probes, and environment variables through a form. |
-| AKS Node Pool Configurator | Configure AKS system and user node pools with the right VM size, autoscaler settings, taints, and labels for your workload. Outputs az CLI or Terraform. |
-| Helm Chart Scaffold | Generates the full Helm chart directory structure: Chart.yaml, values.yaml, deployment.yaml, service.yaml, and helpers. |
-| kubectl Reference | A searchable quick reference for the most-used kubectl commands. Covers pods, deployments, services, namespaces, logs, exec, port-forward, and rollouts. |
-
-### Scripting (4 tools)
-
-Reusable cloud scripting patterns for Bash, PowerShell, and Python - covering the operations that come up repeatedly in cloud engineering work.
-
-| Tool | What it does |
-|---|---|
-| Bash Snippets | Cloud-focused Bash snippets: resource enumeration, log querying, health checks, deployment automation, and cost queries across Azure, AWS, and GCP. |
-| PowerShell Snippets | Azure PowerShell snippets for resource management, policy assignment, key vault operations, and Azure AD tasks. |
-| Python Snippets | Python snippets using boto3, azure-sdk, and google-cloud libraries. Covers storage, compute, secrets management, and monitoring APIs. |
-| CLI Setup Guide | Step-by-step authentication and configuration guide for az, aws, and gcloud. Covers service principal setup, OIDC, and multi-account profiles. |
+| Deployment Manifest Generator | Kubernetes Deployment YAML with resource limits, health probes and a security context. |
+| Managed K8s Node Pool Advisor *(estimate)* | Suggests node pool size, machine type and autoscaler settings for AKS, EKS or GKE. |
+| Helm Chart Scaffold | A minimal Helm chart with `values.yaml`, deployment and service templates. |
 
 ### Cost (3 tools)
 
-Cost awareness is part of responsible cloud engineering. These tools help you model savings, set governance controls, and build reporting structures.
-
 | Tool | What it does |
 |---|---|
-| Savings Plan Calculator | Compare on-demand vs reserved instance vs savings plan pricing across Azure, AWS, and GCP. Enter your workload profile and get the estimated annual saving. |
-| Budget Alert Advisor | Generates the configuration for Azure Budget Alerts, AWS Budgets, or GCP Budget Notifications. Outputs Bicep, CloudFormation, or Terraform. |
-| Chargeback Report Builder | Build a cost allocation structure using resource tags. Generates the query logic for Azure Cost Management, AWS Cost Explorer, or GCP Billing export. |
+| Reserved vs On-Demand Savings *(estimate)* | Estimated savings from reserved or committed use pricing over one and three years. |
+| Budget Alert Advisor | Suggested budget alert thresholds, plus the IaC or CLI command to create them. |
+| Chargeback Report Builder | A cost chargeback CSV from team names and monthly spend, ready to share with finance. |
+
+Tools marked *(estimate)* use typical sizes and discounts, last checked November 2026. Always confirm with the official [Azure](https://azure.microsoft.com/pricing/calculator/), [AWS](https://calculator.aws/) or [Google Cloud](https://cloud.google.com/products/calculator) pricing calculators.
+
+### Quick reference
+
+Lookup tables for Azure regions, well-known network ports and common Azure service limits.
 
 ---
 
-## Compliance Checker - 38 Rules
+## How to use it
 
-Switch to Compliance Checker mode using the toggle at the top of the page.
+**Online:** open the [live site](https://janeologhadien.github.io/cloud-engineering-toolkit/). It works on desktop and mobile.
 
-Paste or upload a Bicep, Terraform HCL, or ARM JSON template. The checker runs 38 rules mapped to the CIS Microsoft Azure Foundations Benchmark and Microsoft Cloud Adoption Framework naming conventions. Results appear instantly in the browser. Nothing is uploaded or transmitted.
+**Offline:** download `index.html` and open it in any modern browser. There is no server, build step or install.
 
-### What it checks
-
-| Category | Rules | Covers |
-|---|---|---|
-| Naming | 4 | CAF prefixes for storage accounts, Key Vaults, NSGs, and resource groups |
-| Tags | 4 | Environment, Owner, CostCentre, and ManagedBy tag governance |
-| Storage | 4 | Public blob access, HTTPS-only traffic, minimum TLS version, network ACL default action |
-| Key Vault | 4 | Soft delete, purge protection, RBAC authorisation mode, network restriction |
-| Networking | 4 | Wildcard NSG rules, SSH open to internet, RDP open to internet, public IP on VMs |
-| IAM | 4 | Owner role at broad scope, hardcoded credentials, managed identity, principalType |
-| Observability | 3 | Diagnostic settings, Log Analytics workspace, retention period >= 365 days |
-| Encryption | 2 | Encryption at rest, database TLS enforcement |
-| Kubernetes | 3 | AKS RBAC, network policy, cluster autoscaler |
-| IaC Quality | 4 | Hardcoded secrets, outdated API versions, missing outputs, parameter descriptions |
-| Terraform | 3 | Remote state backend, provider version pinning, required_version |
-| Bicep | 1 | targetScope declaration |
-
-### How results work
-
-Each finding shows the severity (Critical, High, Medium), the rule name, a plain-English description of the issue, and the exact remediation with a code fix. Findings are grouped by category and collapsible. Use the severity filter chips to focus on Critical or High issues first.
-
-The score ring shows your overall compliance score as a percentage. Export the full report as JSON or copy a text summary.
-
-This is the web companion to the [CloudCheck VS Code extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck), which runs the same checks inline as you write your templates in VS Code.
+`cloud-toolkit.html` is the earlier version of the toolkit and is kept for reference only.
 
 ---
 
-## How to use
+## Privacy
 
-Open `cloud-toolkit.html` in any browser. No server, no build step, no account.
+Everything runs locally in your browser. Templates, IP ranges and other inputs are never sent anywhere or stored.
 
-Visit the live version: [janeologhadien.github.io/cloud-engineering-toolkit](https://janeologhadien.github.io/cloud-engineering-toolkit/)
+## Contributing
 
-Use the **Toolkit / Compliance Checker** toggle at the top to switch between modes.
+Suggestions and fixes are welcome. Open an issue or a pull request, especially if a service name, limit or price has changed.
 
----
+## Licence
 
-## Related
-
-- [CloudCheck VS Code Extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) - inline compliance linting in VS Code
-- [CloudCheck GitHub](https://github.com/janeologhadien/cloudcheck) - extension source and rule documentation
+[MIT](LICENSE). Free to use, change and share.
 
 ---
 
-## About
-
-Built by (https://github.com/janeologhadien)
----
-
-*Found this useful? A [star on the repo](https://github.com/janeologhadien/cloud-engineering-toolkit) helps other engineers find it.*
+Built by [Jane Ologhadien](https://janeologhadien.github.io/). If you find it useful, a star on the repo helps other engineers find it.
