@@ -425,6 +425,91 @@ button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{backgro
   .cx-names{grid-template-columns:1fr}
   .cx-name em{display:block}
 }
+
+/* ===== Comparison tables as infographics ===== */
+.tool-card:has(.tool-panel.open){grid-column:1/-1;cursor:default;transform:none}
+.tool-panel{container-type:inline-size}
+.cmp-table{display:block;width:100%;background:transparent!important;border:0;margin-top:12px}
+.cmp-table thead,.cmp-table tbody{display:block}
+.cmp-table tr{display:grid;grid-template-columns:minmax(170px,1fr) repeat(3,minmax(0,1.15fr));gap:8px;margin-bottom:8px;align-items:stretch}
+.cmp-table thead tr{margin-bottom:4px}
+.cmp-table th{background:transparent!important;border:0!important;padding:2px 4px!important;font-size:12.5px!important;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4)}
+.cmp-table th:nth-child(2){color:var(--az)!important} .cmp-table th:nth-child(3){color:var(--aws)!important} .cmp-table th:nth-child(4){color:var(--gcp)!important}
+.cmp-table td{border:1px solid!important;border-radius:11px;padding:10px 12px!important;font-family:var(--sans);font-size:14px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;transition:opacity .2s,transform .2s,box-shadow .2s,background .2s,color .2s}
+.cmp-table td:first-child{position:relative;display:flex;align-items:center;background:#fff;border-color:var(--border2)!important;color:var(--ink)!important;font-weight:750}
+.cmp-table td:first-child::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:#e2e8f0;color:var(--ink3);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:1}
+.cmp-table td:nth-child(2){color:var(--az);background:rgba(3,105,161,.07);border-color:rgba(3,105,161,.3)!important}
+.cmp-table td:nth-child(3){color:var(--aws);background:rgba(194,65,12,.07);border-color:rgba(194,65,12,.3)!important}
+.cmp-table td:nth-child(4){color:var(--gcp);background:rgba(26,86,219,.07);border-color:rgba(26,86,219,.3)!important}
+.cmp-table tr:hover td{background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
+.cmp-table.cli td:not(:first-child){font-family:var(--mono);font-size:12.5px;font-weight:600}
+.cmp-table[data-show="az"] td:nth-child(3),.cmp-table[data-show="az"] td:nth-child(4),
+.cmp-table[data-show="aws"] td:nth-child(2),.cmp-table[data-show="aws"] td:nth-child(4),
+.cmp-table[data-show="gcp"] td:nth-child(2),.cmp-table[data-show="gcp"] td:nth-child(3){opacity:.45}
+.cmp-table[data-show="az"] td:nth-child(2){background:var(--az);color:#fff;box-shadow:0 6px 16px rgba(15,23,42,.12)}
+.cmp-table[data-show="aws"] td:nth-child(3){background:var(--aws);color:#fff;box-shadow:0 6px 16px rgba(15,23,42,.12)}
+.cmp-table[data-show="gcp"] td:nth-child(4){background:var(--gcp);color:#fff;box-shadow:0 6px 16px rgba(15,23,42,.12)}
+.cx-toggle{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 2px}
+.cx-toggle span{font-size:13.5px;font-weight:700;color:var(--ink3);margin-right:2px}
+.cx-toggle button{font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--ink2);cursor:pointer;min-height:36px}
+.cx-toggle button[data-c="az"]{color:var(--az);border-color:rgba(3,105,161,.4)}
+.cx-toggle button[data-c="aws"]{color:var(--aws);border-color:rgba(194,65,12,.4)}
+.cx-toggle button[data-c="gcp"]{color:var(--gcp);border-color:rgba(26,86,219,.4)}
+.cx-toggle button.on{color:#fff!important;border-color:transparent}
+.cx-toggle button[data-c="all"].on{background:linear-gradient(180deg,#3b82f6,#2563eb)}
+.cx-toggle button[data-c="az"].on{background:var(--az)} .cx-toggle button[data-c="aws"].on{background:var(--aws)} .cx-toggle button[data-c="gcp"].on{background:var(--gcp)}
+
+/* ===== Mobile ===== */
+@container (max-width:640px){
+  .cmp-table thead{display:none}
+  .cmp-table tr{grid-template-columns:1fr;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--border)}
+  .cmp-table td:first-child::after{display:none}
+  .cmp-table td:not(:first-child)::before{display:block;font-family:var(--sans);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-bottom:2px}
+  .cmp-table td:nth-child(2)::before{content:"Azure"} .cmp-table td:nth-child(3)::before{content:"AWS"} .cmp-table td:nth-child(4)::before{content:"Google Cloud"}
+}
+@media (max-width:820px){
+  .cmp-table thead{display:none}
+  .cmp-table tr{grid-template-columns:1fr;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--border)}
+  .cmp-table td:first-child::after{display:none}
+  .cmp-table td:not(:first-child)::before{display:block;font-family:var(--sans);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-bottom:2px}
+  .cmp-table td:nth-child(2)::before{content:"Azure"} .cmp-table td:nth-child(3)::before{content:"AWS"} .cmp-table td:nth-child(4)::before{content:"Google Cloud"}
+}
+@media (max-width:700px){
+  .page{padding:0 14px}
+  .topbar{padding:10px 0}
+  .topbar .brand{font-size:15px}
+  .hero{padding:30px 0 18px}
+  .hero .lede{font-size:16.5px}
+  .badge{font-size:13px;padding:5px 11px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hbtn{text-align:center}
+  .steps{gap:10px;margin-top:26px}
+  .goal-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .goal{padding:10px 11px;font-size:14px;gap:8px}
+  .goal small{font-size:12px}
+  .toolbar{padding:8px 0;margin-top:24px}
+  .toolbar{display:block}
+  .search-wrap{max-width:none;margin-bottom:8px}
+  .nav-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;margin:0 -14px;padding-left:14px;padding-right:14px}
+  .nav-tabs::-webkit-scrollbar{display:none}
+  .nav-tab{flex:none}
+  main{padding:20px 0 50px}
+  .sec-title{font-size:1.45rem}
+  .sec-desc{font-size:15.5px}
+  .use-when{font-size:14px}
+  .tool-card{padding:16px}
+  .tool-panel{padding:14px 12px;margin-left:-6px;margin-right:-6px}
+  .field-row,.field-row3{grid-template-columns:1fr}
+  .btn{min-height:40px}
+  .output{font-size:12px;overflow-x:auto;white-space:pre}
+  .tbl-wrap{overflow-x:auto}
+  .ref-table{min-width:520px}
+  .cx{padding:16px 14px 8px}
+  .cx-head h3{font-size:18px}
+  .about-grid{grid-template-columns:1fr}
+  .ft-links{gap:10px 14px}
+}
+@media (max-width:420px){.goal-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -561,7 +646,7 @@ button.cloud.az.on .pick{background:var(--az)} button.cloud.aws.on .pick{backgro
           <button class="panel-close" onclick="closePanel('clicompare')">X</button>
           <div class="panel-title">multi-cloud / cli-cheat-sheet</div>
           <div class="field"><label>Filter</label><input id="cli-search" type="text" placeholder="vm, bucket, login, list..." oninput="renderCliCompare()"/></div>
-          <div style="overflow-x:auto"><table class="cmp-table"><thead><tr><th>Operation</th><th>az</th><th>aws</th><th>gcloud</th></tr></thead><tbody id="cli-body"></tbody></table></div>
+          <div style="overflow-x:auto"><table class="cmp-table cli"><thead><tr><th>Operation</th><th>az</th><th>aws</th><th>gcloud</th></tr></thead><tbody id="cli-body"></tbody></table></div>
         </div>
       </div>
 
@@ -2273,7 +2358,7 @@ function buildFeaturedPanels(){
       html:function(){
         return '<div class="panel-title">multi-cloud / cli-cheat-sheet</div>'
           +'<div class="field"><label>Filter</label><input id="fp-cli-search" type="text" placeholder="vm, bucket, login, list..." oninput="fpRenderCli()"/></div>'
-          +'<div style="overflow-x:auto"><table class="cmp-table"><thead><tr><th>Operation</th><th>az</th><th>aws</th><th>gcloud</th></tr></thead><tbody id="fp-cli-body"></tbody></table></div>';
+          +'<div style="overflow-x:auto"><table class="cmp-table cli"><thead><tr><th>Operation</th><th>az</th><th>aws</th><th>gcloud</th></tr></thead><tbody id="fp-cli-body"></tbody></table></div>';
       },
       init:function(){fpRenderCli();}
     }
@@ -2484,6 +2569,25 @@ document.querySelectorAll('[data-goto]').forEach(function(el){
     });
   });
 })();
+
+/* ====== HIGHLIGHT TOGGLES FOR COMPARISON TABLES ====== */
+function addCloudToggles(){
+  document.querySelectorAll('table.cmp-table').forEach(function(t){
+    if(t.dataset.tg) return; t.dataset.tg='1'; t.dataset.show='all';
+    var bar=document.createElement('div'); bar.className='cx-toggle';
+    bar.innerHTML='<span>Highlight:</span><button data-c="all" class="on">All three</button><button data-c="az">Azure</button><button data-c="aws">AWS</button><button data-c="gcp">Google</button>';
+    var anchor=t.parentElement && t.parentElement.tagName==='DIV' && t.parentElement.children.length===1 ? t.parentElement : t;
+    anchor.parentNode.insertBefore(bar,anchor);
+    bar.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return; e.stopPropagation();
+      var c=b.dataset.c; if(c!=='all' && t.dataset.show===c) c='all';
+      t.dataset.show=c;
+      bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.c===c);});
+    });
+  });
+}
+addCloudToggles();
+document.addEventListener('click',function(){setTimeout(addCloudToggles,50);});
 </script>
 </body>
 </html>
