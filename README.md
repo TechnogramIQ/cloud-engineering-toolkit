@@ -4,10 +4,10 @@ One toolkit for Microsoft Azure, AWS and Google Cloud. Check templates for secur
 
 Free, open source and private by design: every tool runs in your browser, nothing you type is uploaded, and there is no sign-up.
 
-[![Try it live](https://img.shields.io/badge/Try%20it%20live-Cloud%20Engineering%20Toolkit-2563EB)](https://janeologhadien.github.io/cloud-engineering-toolkit/)
+[![Try it live](https://img.shields.io/badge/Try%20it%20live-Cloud%20Engineering%20Toolkit-2563EB)](https://technogramiq.github.io/cloud-engineering-toolkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-15803D)](LICENSE)
 
-**Live site:** [janeologhadien.github.io/cloud-engineering-toolkit](https://janeologhadien.github.io/cloud-engineering-toolkit/)
+**Live site:** [technogramiq.github.io/cloud-engineering-toolkit](https://technogramiq.github.io/cloud-engineering-toolkit/)
 
 ---
 
@@ -50,7 +50,7 @@ Paste, upload or drag in a **Bicep, Terraform or ARM** template and get an insta
 | Terraform | 3 | Remote state, provider version pinning, required Terraform version |
 | Bicep | 2 | Target scope declared, module usage |
 
-Rules are mapped to the CIS Microsoft Azure Foundations Benchmark and Microsoft CAF naming guidance. The same rules power the [CloudCheck VS Code extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) and the [CloudCheck GitHub Action](https://github.com/janeologhadien/cloudcheck-action).
+Rules are mapped to the CIS Microsoft Azure Foundations Benchmark and Microsoft CAF naming guidance. The same rules power the [CloudCheck VS Code extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) and the [CloudCheck GitHub Action](https://github.com/TechnogramIQ/cloudcheck-action).
 
 ### Multi-Cloud (5 tools)
 
@@ -109,7 +109,7 @@ Lookup tables for Azure regions, well-known network ports and common Azure servi
 
 ## How to use it
 
-**Online:** open the [live site](https://janeologhadien.github.io/cloud-engineering-toolkit/). It works on desktop and mobile. Use the **Tools** menu (on the left on desktop, along the top on mobile) to switch between categories.
+**Online:** open the [live site](https://technogramiq.github.io/cloud-engineering-toolkit/). It works on desktop and mobile. Use the **Tools** menu (on the left on desktop, along the top on mobile) to switch between categories.
 
 **Offline:** download `index.html` and open it in any modern browser. There is no server, build step or install.
 
@@ -131,4 +131,4 @@ Suggestions and fixes are welcome. Open an issue or a pull request, especially i
 
 ---
 
-Built by [Jane Ologhadien](https://janeologhadien.github.io/). If you find it useful, a star on the repo helps other engineers find it.
+Built by [Jane Ologhadien](https://technogramiq.github.io/). If you find it useful, a star on the repo helps other engineers find it.
