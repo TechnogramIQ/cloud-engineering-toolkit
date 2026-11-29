@@ -1,134 +1,96 @@
 # Cloud Engineering Toolkit
 
-One toolkit for Microsoft Azure, AWS and Google Cloud. Check templates for security issues, translate services between clouds, plan networks without the maths and generate ready-to-use code in seconds.
+**Free browser-based tools for Microsoft Azure, AWS and Google Cloud.**
 
-Free, open source and private by design: every tool runs in your browser, nothing you type is uploaded, and there is no sign-up.
+Check infrastructure templates for security issues, translate services between clouds, plan networks without the maths and generate ready-to-use code in seconds.
 
-[![Try it live](https://img.shields.io/badge/Try%20it%20live-Cloud%20Engineering%20Toolkit-2563EB)](https://technogramiq.github.io/cloud-engineering-toolkit/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-15803D)](LICENSE)
+[![Open the toolkit](https://img.shields.io/badge/Open%20the%20toolkit-technogramiq.github.io-2563EB?style=for-the-badge)](https://technogramiq.github.io/cloud-engineering-toolkit/)
 
-**Live site:** [technogramiq.github.io/cloud-engineering-toolkit](https://technogramiq.github.io/cloud-engineering-toolkit/)
-
----
-
-## Who it is for
-
-- **Beginners and students** learning how the cloud fits together, or preparing for Azure, AWS or Google Cloud certifications.
-- **Cloud, platform and DevOps engineers** who want quick, correct answers without searching three sets of documentation.
-- **Teams in regulated industries** who cannot paste internal network details or templates into online tools that send data to a server.
-
-## What problems it solves
-
-- **Every cloud names the same thing differently.** A virtual machine is Virtual Machines on Azure, EC2 on AWS and Compute Engine on Google Cloud. The comparison tools show all three side by side.
-- **Network maths is easy to get wrong.** Overlapping IP ranges and badly sized subnets cause outages that are painful to fix later. The networking tools do the calculations for you.
-- **Insecure templates reach production.** The security check catches public storage, open ports, missing encryption and weak access rules before you deploy.
-- **Starting from a blank file is slow.** The generators give you correct, consistent starting points for Terraform, Bicep, Kubernetes and CI/CD.
+![Azure](https://img.shields.io/badge/Azure-0369A1?logo=microsoftazure&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-C2410C?logo=amazonwebservices&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/Google%20Cloud-1A56DB?logo=googlecloud&logoColor=white)
+![Runs in your browser](https://img.shields.io/badge/runs%20in-your%20browser-15803D)
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-475569)
 
 ---
 
-## What is inside
+## Why use it
 
-The site opens on **Start here**, which shows how Azure, AWS and Google Cloud offer the same building blocks under different names. From there, pick a goal or open a category.
-
-### Security check (44 rules)
-
-Paste, upload or drag in a **Bicep, Terraform or ARM** template and get an instant report scored out of 100. Every issue explains why it matters and shows the exact fix. Results can be filtered by severity (Critical, High, Medium and Low), copied as a summary or downloaded as JSON.
-
-| Category | Rules | What it looks for |
-|---|---|---|
-| Naming | 4 | Cloud Adoption Framework (CAF) prefixes for storage, Key Vault, NSGs and resource groups |
-| Tags | 4 | Environment, Owner, CostCentre and ManagedBy tags |
-| Storage security | 4 | Public blob access, HTTPS only, minimum TLS version, network rules |
-| Key Vault | 4 | Soft delete, purge protection, RBAC mode, network restriction |
-| Networking | 4 | Wildcard rules, SSH or RDP open to the internet, public IPs |
-| IAM and RBAC | 3 | Owner role at broad scope, hardcoded credentials, managed identity |
-| Observability | 3 | Diagnostic settings, Log Analytics, log retention |
-| Encryption | 2 | Encryption at rest, database TLS |
-| Compute | 3 | Managed disks, monitoring extensions, VM right-sizing |
-| Kubernetes | 4 | AKS RBAC, network policy, autoscaling |
-| IaC quality | 4 | Hardcoded secrets, outdated API versions, outputs, parameter descriptions |
-| Terraform | 3 | Remote state, provider version pinning, required Terraform version |
-| Bicep | 2 | Target scope declared, module usage |
-
-Rules are mapped to the CIS Microsoft Azure Foundations Benchmark and Microsoft CAF naming guidance. The same rules power the [CloudCheck VS Code extension](https://marketplace.visualstudio.com/items?itemName=headspace222-dev.cloudcheck) and the [CloudCheck GitHub Action](https://github.com/TechnogramIQ/cloudcheck-action).
-
-### Multi-Cloud (5 tools)
-
-| Tool | What it does |
+| Problem | How the toolkit helps |
 |---|---|
-| Cloud Service Mapper | Equivalent services across Azure, AWS and Google Cloud, shown as a colour-coded comparison you can filter by category and highlight by cloud. |
-| IAM Concepts Across Clouds | Roles, policies, service accounts and permission models compared across all three clouds. |
-| CLI Command Cheat Sheet | Searchable `az`, `aws` and `gcloud` commands for the most common tasks, side by side. |
-| Cloud Resource Naming | Resource names that follow Azure CAF, AWS and Google Cloud naming conventions. |
-| VM / Instance Type Advisor *(estimate)* | Suggests VM sizes and instance types by vCPU and memory. |
+| Every cloud names the same thing differently | Side-by-side comparisons of services, permissions and CLI commands across Azure, AWS and Google Cloud |
+| Network maths is easy to get wrong | Calculators for IP ranges, subnets and overlaps, plus a full address planner |
+| Insecure templates reach production | A security check that scans Bicep, Terraform and ARM templates against 44 rules before you deploy |
+| Starting from a blank file is slow | Generators for Terraform, Bicep, Kubernetes, CI/CD pipelines and firewall rules |
+| Sensitive details can't be pasted into online tools | Everything runs locally in your browser. Nothing is uploaded or stored, and there is no sign-up |
 
-### Networking (6 tools)
+**Built for** beginners learning the cloud, students preparing for Azure, AWS or Google Cloud certifications, and engineers who want quick, correct answers.
 
-| Tool | What it does |
-|---|---|
-| CIDR Calculator | Network address, broadcast, host range, subnet mask and usable addresses after cloud reservations. |
-| Subnet Splitter | Splits a network into equal subnets of any size. |
-| CIDR Overlap Detector | Finds overlapping ranges before you connect networks with peering, VPN or Transit Gateway. |
-| IP in Subnet Check | Confirms whether an IP address falls inside a range. |
-| VPC / VNet Subnet Planner | Lays out a full address plan using hub-spoke, AWS multi-tier or Google shared VPC patterns. |
-| Firewall Rule Builder | Builds Azure NSG, AWS Security Group or Google Cloud firewall rules and exports them as Bicep, Terraform or CLI. |
+---
 
-### Infrastructure as Code (5 tools)
+## What's inside
 
-| Tool | What it does |
-|---|---|
-| Terraform Module Scaffold | A complete module (`main.tf`, `variables.tf`, `outputs.tf`) for common Azure, AWS and Google Cloud resources. |
-| Terraform Remote Backend | Remote state configuration for Azure Blob Storage, AWS S3 or Google Cloud Storage, with locking. |
-| CI/CD Pipeline Generator | GitHub Actions or Azure Pipelines YAML for Terraform or Bicep, using OIDC so no secrets are stored. |
-| Bicep Module Scaffold | Bicep modules with secure defaults for Storage, Key Vault, VNet and AKS. |
-| Bicep Parameters File | A `.bicepparam` or `parameters.json` file for any environment. |
+### 🔒 Security check
+Paste, upload or drag in a **Bicep, Terraform or ARM** template and get a report scored out of 100. Each issue explains why it matters and shows the exact fix. Filter by severity, copy a summary or download the report as JSON.
 
-### Kubernetes (3 tools)
+The 44 rules cover naming, tagging, storage security, Key Vault, networking, identity and access, encryption, monitoring, compute, Kubernetes, IaC quality, Terraform and Bicep. They are mapped to the **CIS Microsoft Azure Foundations Benchmark** and Microsoft Cloud Adoption Framework guidance.
 
-| Tool | What it does |
-|---|---|
-| Deployment Manifest Generator | Kubernetes Deployment YAML with resource limits, health probes and a security context. |
-| Managed K8s Node Pool Advisor *(estimate)* | Suggests node pool size, machine type and autoscaler settings for AKS, EKS or GKE. |
-| Helm Chart Scaffold | A minimal Helm chart with `values.yaml`, deployment and service templates. |
+### 🔁 Multi-Cloud
+- **Cloud Service Mapper:** equivalent services across all three clouds, colour coded and filterable
+- **IAM Concepts Across Clouds:** roles, policies and service accounts compared
+- **CLI Command Cheat Sheet:** matching `az`, `aws` and `gcloud` commands for common tasks
+- **Cloud Resource Naming:** names that follow each provider's conventions
+- **VM / Instance Type Advisor** *(estimate)*
 
-### Cost (3 tools)
+### 🌐 Networking
+- **CIDR Calculator:** address range, mask and usable hosts after cloud reservations
+- **Subnet Splitter:** divide a network into equal subnets
+- **CIDR Overlap Detector:** catch clashes before peering or VPN
+- **IP in Subnet Check**
+- **VPC / VNet Subnet Planner:** hub-spoke, multi-tier and shared VPC layouts
+- **Firewall Rule Builder:** NSG, Security Group or GCP firewall rules as Bicep, Terraform or CLI
 
-| Tool | What it does |
-|---|---|
-| Reserved vs On-Demand Savings *(estimate)* | Estimated savings from reserved or committed use pricing over one and three years. |
-| Budget Alert Advisor | Suggested budget alert thresholds, plus the IaC or CLI command to create them. |
-| Chargeback Report Builder | A cost chargeback CSV from team names and monthly spend, ready to share with finance. |
+### 🧱 Infrastructure as Code
+- **Terraform Module Scaffold:** complete `main.tf`, `variables.tf` and `outputs.tf`
+- **Terraform Remote Backend:** state in Azure Blob, S3 or Cloud Storage
+- **CI/CD Pipeline Generator:** GitHub Actions or Azure Pipelines with OIDC, so no stored secrets
+- **Bicep Module Scaffold** and **Bicep Parameters File**
 
-Tools marked *(estimate)* use typical sizes and discounts, last checked November 2026. Always confirm with the official [Azure](https://azure.microsoft.com/pricing/calculator/), [AWS](https://calculator.aws/) or [Google Cloud](https://cloud.google.com/products/calculator) pricing calculators.
+### 📦 Kubernetes
+- **Deployment Manifest Generator:** limits, probes and security context included
+- **Managed K8s Node Pool Advisor:** AKS, EKS and GKE *(estimate)*
+- **Helm Chart Scaffold**
 
-### Quick reference
+### 💷 Cost
+- **Reserved vs On-Demand Savings** *(estimate)*
+- **Budget Alert Advisor:** thresholds plus the code to create them
+- **Chargeback Report Builder:** cost split by team, ready for finance
 
-Lookup tables for Azure regions, well-known network ports and common Azure service limits.
+### 📚 Quick reference
+Azure regions, common network ports and Azure service limits.
+
+> Tools marked *(estimate)* use typical sizes and prices, last checked November 2026. Always confirm with the official [Azure](https://azure.microsoft.com/pricing/calculator/), [AWS](https://calculator.aws/) or [Google Cloud](https://cloud.google.com/products/calculator) pricing calculators.
 
 ---
 
 ## How to use it
 
-**Online:** open the [live site](https://technogramiq.github.io/cloud-engineering-toolkit/). It works on desktop and mobile. Use the **Tools** menu (on the left on desktop, along the top on mobile) to switch between categories.
+1. Open **[technogramiq.github.io/cloud-engineering-toolkit](https://technogramiq.github.io/cloud-engineering-toolkit/)** on desktop or mobile.
+2. Start with **Start here** to see how the three clouds compare, or pick a goal such as *Plan a network* or *Check code for security issues*.
+3. Choose a category from the **Tools** menu, fill in a few fields and copy the result.
 
-**Offline:** download `index.html` and open it in any modern browser. There is no server, build step or install.
-
-`cloud-toolkit.html` is the earlier version of the toolkit and is kept for reference only.
+To use it offline, download `index.html` and open it in any modern browser. There is nothing to install.
 
 ---
 
 ## Privacy
 
-Everything runs locally in your browser. Templates, IP ranges and other inputs are never sent anywhere or stored.
-
-## Contributing
-
-Suggestions and fixes are welcome. Open an issue or a pull request, especially if a service name, limit or price has changed.
+All processing happens in your browser. Templates, IP ranges and other inputs never leave your device.
 
 ## Licence
 
-[MIT](LICENSE). Free to use, change and share.
+Released under the [MIT Licence](LICENSE).
 
 ---
 
-Built by [Jane Ologhadien](https://technogramiq.github.io/). If you find it useful, a star on the repo helps other engineers find it.
+Created by **[Jane Ologhadien](https://technogramiq.github.io/)** · Cloud Infrastructure & Data Engineer · AWS Solutions Architect Associate · Microsoft Azure Administrator Associate
